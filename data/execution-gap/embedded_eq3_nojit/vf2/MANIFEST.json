@@ -1,0 +1,49 @@
+{
+  "manifest_version": 1,
+  "directory": "data/execution-gap/embedded_eq3_nojit/vf2",
+  "kind": "retroactive",
+  "commands": [
+    "BOARD=vf2 EQ3_JITTER=0 ./scripts/run_embedded_eq3.sh"
+  ],
+  "seeds": [
+    "seeds 1-3 (e16_eq3_seed1..3.csv)"
+  ],
+  "files": [
+    {
+      "path": "e16_eq3_seed1.csv",
+      "bytes": 514662,
+      "sha256": "4ddfb9eea96a17fc38582fd441cd0764069766f2ebef25b2749549f5eaf95b19"
+    },
+    {
+      "path": "e16_eq3_seed2.csv",
+      "bytes": 523794,
+      "sha256": "e76b6ff1c35eb432a4fc95413ccf8c54d7ab297961acfad2329842bd9ca5ff3c"
+    },
+    {
+      "path": "e16_eq3_seed3.csv",
+      "bytes": 515692,
+      "sha256": "79f1833f0649f1c01baced617fab6c23954a87ccae4924e9ad918a40eda43f04"
+    },
+    {
+      "path": "environment.txt",
+      "bytes": 736,
+      "sha256": "3171f5e04495e3fec4f5ea6ad6e97586f307a8dba43e6535f6160b527a7e1738"
+    }
+  ],
+  "environment_recorded_at_run_time": {
+    "environment.txt": [
+      "{\"board\": \"vf2\", \"platform\": \"Linux-7.0.0-43-generic-riscv64-with-glibc2.39\", \"python\": \"3.12.3\", \"cpu\": \"rv64imafdc_zicntr_zicsr_zifencei_zihpm_zaamo_zalrsc_zca_zcd_zba_zbb; sifive,u74-mc; rv64imafdc_zicntr_zicsr_zifencei_zihpm_zaamo_zalrsc_zca_zcd_zba_zbb; sifive,u74-mc; rv64imafdc_zicntr_zicsr_zifencei_zihpm_zaamo_zalrsc_zca_zcd_zba_zbb; sifive,u74-mc; rv64imafdc_zicntr_zicsr_zifencei_zihpm_zaamo_zalrsc_zca_zcd_zba_zbb; sifive,u74-mc\", \"cores\": 4, \"kernel\": \"#43.1~24.04.2-Ubuntu SMP PREEMPT_DYNAMIC Sun Nov  1 18:29:19 UTC\", \"loadavg\": [\"1.83\", \"1.04\", \"0.46\"], \"pinning\": \"redis core 3, XAIR core 2, gateway core 1, harness core 0\"}",
+      "{\"rss_mb\": {\"xair\": 111, \"gateway\": 28, \"redis\": 7}, \"loadavg_end\": [\"2.89\", \"2.31\", \"1.53\"]}"
+    ]
+  },
+  "notes": [
+    "Eq. (3) board campaign, nojit writer phase; phase-locking comparison of the Discussion; commit not recorded at run time"
+  ],
+  "manifest_written": "2026-11-27T09:05:50+00:00",
+  "not_recorded_at_run_time": [
+    "git commit",
+    "dependency versions beyond environment.txt",
+    "container image digests"
+  ],
+  "published_snapshot": "github.com/ProSoDiAC/LD1-execution-gap-xair (single-commit snapshot)"
+}

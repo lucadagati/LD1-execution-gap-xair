@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+title: "XAIR: eXecution-time Action Intent Runtime"
+message: "If you use this software, please cite the article below."
+type: software
+authors:
+  - family-names: "D'Agati"
+    given-names: "Luca"
+    orcid: "https://orcid.org/0000-0002-9992-4179"
+    affiliation: "University of Messina; CINI"
+  - family-names: "Tricomi"
+    given-names: "Giuseppe"
+    orcid: "https://orcid.org/0000-0003-3837-8730"
+    affiliation: "University of Messina; CINI"
+  - family-names: "Mirto"
+    given-names: "Fabio Orazio"
+    orcid: "https://orcid.org/0009-0001-5830-1901"
+    affiliation: "University of Messina"
+  - family-names: "Merlino"
+    given-names: "Giovanni"
+    orcid: "https://orcid.org/0000-0002-1469-7860"
+    affiliation: "University of Messina; CINI"
+license: Apache-2.0
+repository-code: "https://github.com/ProSoDiAC/LD1-execution-gap-xair"
+version: "1.7.0"
+date-released: 2026-11-25
+preferred-citation:
+  type: article
+  title: "Execution-Time Validation of Context-Carrying Action Intents in Industrial Cyber-Physical Systems"
+  authors:
+    - family-names: "D'Agati"
+      given-names: "Luca"
+    - family-names: "Tricomi"
+      given-names: "Giuseppe"
+    - family-names: "Mirto"
+      given-names: "Fabio Orazio"
+    - family-names: "Merlino"
+      given-names: "Giovanni"
+  journal: "arXiv"
+  doi: "10.48550/arXiv.2610.27971"
+  year: 2026
+keywords:
+  - runtime assurance
+  - execution-time validation
+  - action intent
+  - ROS 2
+  - cyber-physical systems

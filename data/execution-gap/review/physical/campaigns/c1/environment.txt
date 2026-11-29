@@ -1,0 +1,4 @@
+{"topology": "producers+XAIR+Redis on <core-host> (this host); gateway+cell controller on <edge-host> (separate physical machine, Tailscale)", "tcp_connect_rtt_ms_p50_p99": {"host->gateway": [55.54, 58.36]}, "local": "Linux-6.8.12-18-pve-x86_64-with-glibc2.35", "loadavg": ["7.68", "8.36", "13.89"]}
+Darwin 24.6.0 arm64
+Apple M4
+1793320172.118119
