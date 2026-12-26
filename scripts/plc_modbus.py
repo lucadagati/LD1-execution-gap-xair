@@ -35,6 +35,12 @@ class PLC:
         self.lock = threading.Lock()       # one Modbus request at a time
         self.cmd_lock = threading.Lock()   # one command transaction at a time
         self.seq: int | None = None
+        # the hardware controller (hardware/hwplc) has magic 0x4C44 in register 15 and keeps the version of the scan
+        # that executed the last command in registers 12 (counter) and 13 (epoch)
+        try:
+            self.hw = self.regs(15, 1)[0] == 0x4C44
+        except Exception:
+            self.hw = False
 
     def regs(self, start: int, count: int) -> list[int]:
         with self.lock:
@@ -42,6 +48,10 @@ class PLC:
         if rr.isError():
             raise RuntimeError(f"modbus read failed: {rr}")
         return [v - 65536 if v > 32767 else v for v in rr.registers]
+
+    def pauses(self) -> int | None:
+        """Hardware controller only: the count of line-state changes to PAUSED applied by the scan (register 16)."""
+        return self.regs(16, 1)[0] if self.hw else None
 
     def version(self) -> int:
         """The PLC version as one integer, epoch*32768 + counter."""
@@ -82,13 +92,18 @@ class PLC:
                 self.client.write_registers(3, [seq & 0xFFFF, mode, exp & 0xFFFF])
             t = time.monotonic()
             while time.monotonic() - t < timeout_s:
-                r = self.regs(0, 11)
+                r = self.regs(0, 18 if self.hw else 11)
                 v, d, res = r[10] * 32768 + r[1], r[6], r[7]
+                if self.hw and res in (1, 2):
+                    v = r[13] * 32768 + r[12]   # the version in the scan of the effect, not at this read
+                # hardware: also the pause count in the scan of the effect (register 17), a ground truth of
+                # history violations that does not depend on the version logic
+                pz = f":{r[17] & 0xFFFF}" if self.hw else ""
                 if d == seq:
                     if res == 1:
-                        return f"executed:RUN:{v}"
+                        return f"executed:RUN:{v}{pz}"
                     if res == 2:
-                        return f"executed:PAUSED:{v}"
+                        return f"executed:PAUSED:{v}{pz}"
                     if res == 3:
                         return f"refused:version_changed:{v}"
                     if res == 4:

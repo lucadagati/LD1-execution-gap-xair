@@ -36,3 +36,6 @@ experiments/results/
 *.swp
 .DS_Store
 experiments/.cache/
+formal/tla2tools.jar
+formal/states/
+formal/out/

@@ -56,6 +56,9 @@ class OpenPLCCell:
     def set_state(self, value: str) -> int:
         return self.plc.set_state(value)
 
+    def pauses(self) -> int | None:
+        return self.plc.pauses()
+
 
 class Cell:
     def __init__(self, url: str) -> None:
@@ -110,6 +113,7 @@ def trial(cell: Cell, mode: str, actuator: str, offset_ms: float | None, run: in
         "payload": {"action_type": "RESUME", "target_entity": f"e21_{uuid.uuid4().hex[:8]}"},
     }
     pause_at: dict = {}
+    pauses_start = cell.pauses() if hasattr(cell, "pauses") else None
 
     def pause():
         time.sleep(offset_ms / 1000.0)
@@ -130,10 +134,13 @@ def trial(cell: Cell, mode: str, actuator: str, offset_ms: float | None, run: in
     res = resp.get("cell_result") or ""
     executed = res.startswith("executed")
     state_at_effect = res.split(":")[1] if executed else ""
+    parts = res.split(":")
     try:
-        version_at_effect = int(res.split(":")[-1]) if res else None
+        version_at_effect = int(parts[2]) if len(parts) > 2 else None
     except ValueError:
         version_at_effect = None
+    # hardware controller: pause count latched in the scan of the effect (independent of the version logic)
+    pauses_at_effect = int(parts[3]) if executed and len(parts) > 3 and parts[3].isdigit() else None
     witness = resp.get("witness_version")
     history = int(executed and state_at_effect == "RUN" and witness is not None and version_at_effect is not None
                   and version_at_effect > int(witness))
@@ -144,6 +151,13 @@ def trial(cell: Cell, mode: str, actuator: str, offset_ms: float | None, run: in
         "mirrored": int(mirrored), "start_version": v, "witness_version": "" if witness is None else witness,
         "version_at_effect": "" if version_at_effect is None else version_at_effect,
         "history_violation": history,
+        "pauses_start": "" if pauses_start is None else pauses_start,
+        "pauses_at_effect": "" if pauses_at_effect is None else pauses_at_effect,
+        # a pause applied after an observation of the start state and before the effect, on a line that was RUN
+        # again at the effect: judged by the controller's pause counter, not by versions
+        "history_violation_ind": "" if pauses_start is None else int(
+            executed and state_at_effect == "RUN" and pauses_at_effect is not None
+            and (pauses_at_effect - pauses_start) % 65536 > 0 and witness is not None and int(witness) == v),
         "inject_offset_ms": offset_ms if offset_ms is not None else "", "run": run,
         "gateway_released": int(released(resp)), "reason": resp.get("reason"), "cell_result": res,
         "executed": int(executed), "state_at_effect": state_at_effect,

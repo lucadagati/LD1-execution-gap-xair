@@ -136,6 +136,16 @@ def main() -> int:
               ("OpenPLC (E4-PLC)", [d.get("openplc", {})], "e24", "xair|openplc_plain", "D", ":", "#7a1a1a"),
               ("LAN (E4)", [d.get("lan", {})], "e21", "xair|plc_plain", "s", "--", "#e07a7a"),
               ("Wide area (E4)", [d.get("physical", {})], "e21", "xair|plc_plain", "^", "-.", "#3a0d0d")]
+    # hardware controller (E4-HW): optimistic release, pooled over its campaigns, from the per-trial CSVs
+    import csv as _csv
+    hw: dict = {}
+    for f in sorted((ROOT / "experiments/results/hwplc/pause").glob("c*/e4_hwplc.csv")):
+        for r in _csv.DictReader(open(f)):
+            if r["mode"] == "xair" and r["actuator"] == "openplc_plain" and r["inject"] == "1":
+                e = hw.setdefault(str(float(r["inject_offset_ms"])), {"k": 0, "n": 0})
+                e["k"] += int(r["stale_effect"]); e["n"] += 1
+    if hw:
+        series.append(("FPGA (E4-HW)", [{"hw": {"g": {"by_offset": hw}}}], "hw", "g", "P", "-", PURPLE))
     for lab, srcs, key, g, mk, ls, colour in series:
         acc: dict = {}
         for c in srcs:
