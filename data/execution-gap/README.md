@@ -144,3 +144,21 @@ campaigns except `fence1`; `distributed/review/` the pause-duration sweep (`gaps
 deadline runs with an emulated producer offset are the `e10_deadline_eps*_prod*_d*.csv` files of the campaign directories. Tables and numbers:
 `python experiments/analyze_review.py --results data/execution-gap/review`. The OpenPLC program with an epoch is verified by
 `openplc/plc_wrap.json` and `openplc/e24_openplc_epoch.csv`.
+
+## Hardware controller and language-model producer (2026-12)
+
+- `hwplc/`: E4-HW and E4-HW-ABA, the cell controller in FPGA logic (`hardware/hwplc/hwplc.v`, controller version v3
+  with the pause counter of registers 16/17) on a Digilent USB104 A7 attached to a VisionFive 2
+  (`scripts/run_hwplc.sh`). `pause/` and `aba/` (10 ms scan), `aba_scan1ms/` (1 ms scan), three campaigns each;
+  `aba_gap*/` and `aba_scan1ms_gap*/` the sweep of the pause-resume gap, one campaign each. Per-trial
+  `e4_hwplc.csv` and the run-time `environment.txt` of each campaign; the harness logs are not published.
+- `hwplc_archive/v1_poll_version/`, `hwplc_archive/v2_effect_version/`: earlier runs with superseded ground-truth
+  judgments (v1: version read after completion, wrong on the 1 ms scan; v2: latched effect version), kept for
+  reference and not used in the paper.
+- `e1_llm/`: E1-llm, two local language models (Ollama, version in `ollama_version.json`; llama3.1:8b and
+  qwen2.5:14b-instruct, 60 trials each, seed 31) write the RESUME intents (`scripts/run_e1_llm.sh`). The `raw`
+  column holds each model output verbatim. `e1_llm_archive/v1_producer_window/`: the first run with four paths,
+  not used in the paper.
+- Tables and numbers of these experiments and of the TLA+ checks (`formal/results.csv`):
+  `python experiments/make_rev2_tables.py --out <dir>`, which reads `experiments/results/` when a local campaign
+  exists and this directory otherwise; on this data it reproduces the paper's `generated/` files byte for byte.

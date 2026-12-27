@@ -1,0 +1,34 @@
+{
+  "manifest_version": 1,
+  "directory": "data/execution-gap/e1_llm",
+  "kind": "retroactive",
+  "commands": [
+    "./scripts/run_e1_llm.sh (python experiments/run_e1_llm.py --models llama3.1:8b qwen2.5:14b-instruct --trials 60 --seed 31, E1LLM_OPWIN_MS=60000)"
+  ],
+  "seeds": [
+    "31"
+  ],
+  "files": [
+    {
+      "path": "e1_llm.csv",
+      "bytes": 442106,
+      "sha256": "d51ec96f5aaa9285fbfb33788cd872d5a438cb3ff29f787e0380dd36abf10cc3"
+    },
+    {
+      "path": "ollama_version.json",
+      "bytes": 20,
+      "sha256": "093419d15be1e553c8eff49d68abd145283f7550eaa422c94e65a1147d2120df"
+    }
+  ],
+  "environment_recorded_at_run_time": {},
+  "notes": [
+    "Ollama version in ollama_version.json."
+  ],
+  "manifest_written": "2026-12-27T14:22:31+00:00",
+  "not_recorded_at_run_time": [
+    "git commit",
+    "dependency versions beyond environment.txt",
+    "container image digests"
+  ],
+  "published_snapshot": "github.com/ProSoDiAC/LD1-execution-gap-xair (single-commit snapshot)"
+}

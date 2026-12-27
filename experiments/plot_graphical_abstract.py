@@ -64,7 +64,7 @@ def main() -> int:
     ax.plot([4.6, 8.9], [2.35, 2.35], color=RED, lw=6, solid_capstyle="butt")
     ax.text(6.75, 1.85, "a change after a check on a replica escapes it", ha="center", fontsize=10.5, color=RED)
     ax.add_patch(FancyBboxPatch((7.45, 0.2), 2.45, 1.2, boxstyle="round,pad=0.05", fc="#e8f7f1", ec="#1baf7a", lw=1.5))
-    ax.text(8.67, 0.8, "controller compares\nits own version\nin the same scan", ha="center", va="center", fontsize=9,
+    ax.text(8.67, 0.8, "controller compares\nits own version\nin the scan,\nsoftware or FPGA", ha="center", va="center", fontsize=8.5,
             color="#0d6b4a")
     ax.add_patch(FancyBboxPatch((0.25, 0.2), 6.9, 1.2, boxstyle="round,pad=0.05", fc="#fdeee8", ec=ORANGE, lw=1.5))
     ax.text(3.7, 0.8, "Action Intent Schema: the producer states validity\nand preconditions; the XAIR runtime rechecks versions\nor commits atomically in the store", ha="center", va="center",
@@ -72,9 +72,9 @@ def main() -> int:
     # --- right: pause injection offsets (submission to pause write) at which half or more of the pauses escaped a
     # check on the replica, per testbed, and the latest escape observed (ranges stated in the paper)
     bx = fig.add_axes([0.73, 0.22, 0.25, 0.46])
-    rows = [("Containerized", 6, 16, "6\u201316 ms"), ("LAN", 20, 40, "20\u201340 ms"),
-            ("Wide area", 160, 200, "160\u2013200 ms")]
-    ys = (2, 1, 0)
+    rows = [("Containerized", 6, 16, "6\u201316 ms"), ("FPGA controller", 10, 30, "10\u201330 ms"),
+            ("LAN", 20, 40, "20\u201340 ms"), ("Wide area", 160, 200, "160\u2013200 ms")]
+    ys = (3, 2, 1, 0)
     for yi, (lab, lo, hi, txt) in zip(ys, rows):
         bx.barh(yi, hi - lo, left=lo, height=0.5, color=ORANGE)
         if lab == "Wide area":
@@ -83,7 +83,7 @@ def main() -> int:
             bx.text(hi * 1.15, yi, txt, va="center", ha="left", fontsize=11, color=INK)
     bx.plot([280], [0], "o", color=RED, ms=7)
     bx.text(280, 0.42, "280 ms", ha="center", fontsize=11, color=RED)
-    bx.set_xscale("log"); bx.set_xlim(3, 600); bx.set_ylim(-0.6, 2.6)
+    bx.set_xscale("log"); bx.set_xlim(3, 600); bx.set_ylim(-0.6, 3.6)
     bx.set_xticks([3, 10, 30, 100, 300], ["3", "10", "30", "100", "300"])
     bx.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
     bx.set_yticks(ys, [r[0] for r in rows], fontsize=11.5, color=INK)

@@ -47,3 +47,10 @@ E9-lifecycle:   {artifact: E29, scripts: [experiments/run_e29_delay_degrade.py],
 # Fence-on repeats (2026-11-25): distributed campaign 6 (E3, E4, E5 suites + E1, E1-policy, E2, E1-classes), campaign 7 (E1, E1-policy, E2, E1-classes), E3-stop seeds 28 and 29.
 # Each directory has a MANIFEST.json with the producing commit and a provenance.json; comparison with experiments/fence_repeat_summary.py.
 Repeats-fence:  {artifact: "E1, E9, E10, E14, E16, E17, E21, E27", scripts: [scripts/run_distributed.sh, experiments/run_e27_stop_resume.py, experiments/fence_repeat_summary.py], data: ["distributed/campaigns/c6_fence/*", "distributed/campaigns/c7_fence/*", "e27_reps/*/*"]}
+
+# Second revision (2026-12): model checking, hardware controller in FPGA logic, language-model producer.
+# Tables and numbers with experiments/make_rev2_tables.py (reads data/execution-gap when experiments/results is absent).
+E-TLA:          {artifact: TLA, scripts: [formal/run_tlc.sh, formal/ExecGap.tla], data: []}
+E4-HW:          {artifact: E24-hw, scripts: [scripts/run_hwplc.sh, experiments/run_e21_cell.py, hardware/hwplc/hwplc.v, hardware/hwplc/hwplc_modbus.py], data: ["hwplc/pause/*/e4_hwplc.csv"]}
+E4-HW-ABA:      {artifact: E24-hw, scripts: [scripts/run_hwplc.sh, experiments/run_e21_cell.py, hardware/hwplc/hwplc.v], data: ["hwplc/aba*/*/e4_hwplc.csv"]}
+E1-llm:         {artifact: E1-llm, scripts: [experiments/run_e1_llm.py, scripts/run_e1_llm.sh], data: ["e1_llm/e1_llm.csv"]}

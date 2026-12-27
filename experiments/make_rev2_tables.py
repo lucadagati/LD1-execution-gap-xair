@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Tables and number macros for the model-checking, hardware-controller and language-model experiments.
 
-Reads formal/results.csv (TLC), experiments/results/hwplc/{pause,aba}/c*/e4_hwplc.csv (E4-HW, E4-HW-ABA) and
-experiments/results/e1_llm/e1_llm.csv (E1-llm); writes numbers_rev2.tex, tab_tla.tex, tab_hw.tex and tab_llm.tex
+Reads formal/results.csv (TLC), hwplc/{pause,aba*}/c*/e4_hwplc.csv (E4-HW, E4-HW-ABA) and e1_llm/e1_llm.csv
+(E1-llm) from experiments/results/ when a local campaign exists, otherwise from the published copy in
+data/execution-gap/; writes numbers_rev2.tex, tab_tla.tex, tab_hw.tex and tab_llm.tex
 into --out (the manuscript's generated/ directory). Nothing in these tables is typed by hand.
 """
 from __future__ import annotations
@@ -14,6 +15,12 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def results(rel: str) -> Path:
+    """Local campaign output if present, else the published per-trial data in data/execution-gap."""
+    local = ROOT / "experiments/results" / rel
+    return local if local.exists() else ROOT / "data/execution-gap" / rel
 WORDS = {"0": "Zero", "1": "One", "2": "Two", "3": "Three", "4": "Four", "5": "Five", "6": "Six", "7": "Seven",
          "8": "Eight", "9": "Nine"}
 
@@ -47,7 +54,7 @@ def hist(r: dict) -> int:
 
 def hw_sweep(out: Path, macros: dict) -> None:
     """Pause--resume pairs over gaps and scan periods: one row per (scan, gap)."""
-    base = ROOT / "experiments/results/hwplc"
+    base = results("hwplc")
     cfg = []
     for d in sorted(base.iterdir()):
         if not d.name.startswith("aba"):
@@ -79,7 +86,7 @@ def hw_sweep(out: Path, macros: dict) -> None:
 
 
 def hw(out: Path, macros: dict) -> None:
-    base = ROOT / "experiments/results/hwplc"
+    base = results("hwplc")
     EVS = ("pause", "aba", "aba_scan1ms")
     camps = {ev: sorted((base / ev).glob("c*/e4_hwplc.csv")) for ev in EVS}
     rows = {ev: [list(csv.DictReader(open(p))) for p in ps] for ev, ps in camps.items()}
@@ -191,7 +198,7 @@ LLM_PATHS = [("direct", "direct release"), ("naive", "freshness only"), ("xair",
 
 
 def llm(out: Path, macros: dict) -> None:
-    p = ROOT / "experiments/results/e1_llm/e1_llm.csv"
+    p = results("e1_llm/e1_llm.csv")
     if not p.exists():
         (out / "tab_llm.tex").write_text("(pending) & & & & \\\\\n")
         (out / "tab_llm_models.tex").write_text("(pending) & & & & & & & & \\\\\n")

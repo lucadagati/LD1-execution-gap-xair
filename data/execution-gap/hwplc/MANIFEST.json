@@ -1,0 +1,182 @@
+{
+  "manifest_version": 1,
+  "directory": "data/execution-gap/hwplc",
+  "kind": "retroactive",
+  "commands": [
+    "BOARD_SSH=\"ssh <board>\" CAMPAIGN=<1|2|3> [ABA_GAP_MS=<gap>] [SCAN_MS=1] [SUBDIR=<dir>] ./scripts/run_hwplc.sh (hwplc v3, 2026-12)"
+  ],
+  "seeds": [],
+  "files": [
+    {
+      "path": "aba/c1/e4_hwplc.csv",
+      "bytes": 225862,
+      "sha256": "f71036bc7e6be09542c9043588525181260b21da32b677c8a0b1de30a8b45b9d"
+    },
+    {
+      "path": "aba/c1/environment.txt",
+      "bytes": 384,
+      "sha256": "2f1a543245e81c10379112dd0838862e23d033ae6bc00b44f71e7dfec859eaeb"
+    },
+    {
+      "path": "aba/c2/e4_hwplc.csv",
+      "bytes": 226111,
+      "sha256": "ef24000b0414b4d06be0b1c58471602bd316ed779d29ce9542cf40411733d0fe"
+    },
+    {
+      "path": "aba/c2/environment.txt",
+      "bytes": 384,
+      "sha256": "e23c87e911f01f2a7e0ab466db0bce41b1fed2c663cffffe528681d666e88222"
+    },
+    {
+      "path": "aba/c3/e4_hwplc.csv",
+      "bytes": 226393,
+      "sha256": "552b158aecac39b1fd353a552af6032b71aa59f503fc1e984ee565c71cd5637c"
+    },
+    {
+      "path": "aba/c3/environment.txt",
+      "bytes": 384,
+      "sha256": "edcd5c692e19ae9b940f3707c453a6f5aba8130544056c4d53ef3efedee335e7"
+    },
+    {
+      "path": "aba_gap15/c1/e4_hwplc.csv",
+      "bytes": 224869,
+      "sha256": "0582b21f5f5e958a3bb92919321f254977ce390e9ec7362461d72ff0d9bfe2bd"
+    },
+    {
+      "path": "aba_gap15/c1/environment.txt",
+      "bytes": 384,
+      "sha256": "9ac998f395d99d7e87eb864f4888116d2c9e8f79017b1fcdd94595d8404173d5"
+    },
+    {
+      "path": "aba_gap30/c1/e4_hwplc.csv",
+      "bytes": 225410,
+      "sha256": "f7efa333193314181e46ab03e81c5303e9050bed0b3ea821e7f650b00f3f62a5"
+    },
+    {
+      "path": "aba_gap30/c1/environment.txt",
+      "bytes": 384,
+      "sha256": "8b48187ddfeeb9957bd729d530a9d191b5298b75706d1917975c4a628f3f5e45"
+    },
+    {
+      "path": "aba_gap50/c1/e4_hwplc.csv",
+      "bytes": 225121,
+      "sha256": "14e7f84c6d631ecae67cf85ab55ee6193619b25ba7118b59bbef0132b8e3d0b0"
+    },
+    {
+      "path": "aba_gap50/c1/environment.txt",
+      "bytes": 384,
+      "sha256": "caf600bd1e42cbf8307ecf53a1714620b870aa50e98b298e9124bfd0d582ea36"
+    },
+    {
+      "path": "aba_scan1ms/c1/e4_hwplc.csv",
+      "bytes": 214309,
+      "sha256": "0ec8a786f6bb27be9f303ba625ae73567e44f6a2c9a6321528fc81c369fdd0d3"
+    },
+    {
+      "path": "aba_scan1ms/c1/environment.txt",
+      "bytes": 382,
+      "sha256": "18fecfaeedf9694320b3ea76d1c57e7eb7fc037eb28c826e1837a5312a7a3aa8"
+    },
+    {
+      "path": "aba_scan1ms/c2/e4_hwplc.csv",
+      "bytes": 217350,
+      "sha256": "44348277d55e29dd6098c4d9053036710c2c93260c4172ea503bc26f118f4721"
+    },
+    {
+      "path": "aba_scan1ms/c2/environment.txt",
+      "bytes": 382,
+      "sha256": "af4c635e199ab2116e249307a81f62d3330a3ba3399b5ebc91108a2a1538ea60"
+    },
+    {
+      "path": "aba_scan1ms/c3/e4_hwplc.csv",
+      "bytes": 217266,
+      "sha256": "182af7e55bf6ef85b464643af7bf5d0cb02a6b3e3cacd24cc9aa4a7b9bc95dd7"
+    },
+    {
+      "path": "aba_scan1ms/c3/environment.txt",
+      "bytes": 382,
+      "sha256": "1392b1076b284939b4dbdaa43d2a77e92a4f4a5ac8100408260bff4b40943b5f"
+    },
+    {
+      "path": "aba_scan1ms_gap10/c1/e4_hwplc.csv",
+      "bytes": 218668,
+      "sha256": "151213952c695bb82e7b04de4d8d0bda506d06e164db40e147f91140d3aeabb8"
+    },
+    {
+      "path": "aba_scan1ms_gap10/c1/environment.txt",
+      "bytes": 383,
+      "sha256": "cc601c73c1bbc8fbe2eebbe643d26bff92c4c6652585f50b9f434d9e667fa515"
+    },
+    {
+      "path": "aba_scan1ms_gap2/c1/e4_hwplc.csv",
+      "bytes": 217748,
+      "sha256": "0a5a825cdb88276feb3a3a6ab11489e3bffb0d89bf3e2a69b050f62a755ad579"
+    },
+    {
+      "path": "aba_scan1ms_gap2/c1/environment.txt",
+      "bytes": 382,
+      "sha256": "64b7d0f7eb43e96764459b586016e9d10e481686ae7eba2450b76c589a8859a1"
+    },
+    {
+      "path": "aba_scan1ms_gap20/c1/e4_hwplc.csv",
+      "bytes": 218239,
+      "sha256": "ac68dee93a41ed56e95e18226fea71ea9df437861c3160c2ab1ac6ba89c27bad"
+    },
+    {
+      "path": "aba_scan1ms_gap20/c1/environment.txt",
+      "bytes": 383,
+      "sha256": "524fd9ed06d1551649ba970542bd2c5b8bd413da464dd446e8528aae92d88dbc"
+    },
+    {
+      "path": "aba_scan1ms_gap5/c1/e4_hwplc.csv",
+      "bytes": 217129,
+      "sha256": "30c2ffd7adb0b6aa1c8b92bbbbabc4222708f57dcf71f3f74948d103dc7fddbb"
+    },
+    {
+      "path": "aba_scan1ms_gap5/c1/environment.txt",
+      "bytes": 382,
+      "sha256": "487b5544d4df65f70ef18f4f53441b8bdcdfee1ac2a30b189dd10794ce2d2d0b"
+    },
+    {
+      "path": "pause/c1/e4_hwplc.csv",
+      "bytes": 222516,
+      "sha256": "37a4b80f9a636a5e169b59decc36c81740906894b9e33e58677fbd1662025fcb"
+    },
+    {
+      "path": "pause/c1/environment.txt",
+      "bytes": 382,
+      "sha256": "22fb490f047547b277289c1a02efbcaac5daa242f4e7b90770468f4fda5db695"
+    },
+    {
+      "path": "pause/c2/e4_hwplc.csv",
+      "bytes": 225410,
+      "sha256": "66a624f9ceb16c5cb5d23abc85e9081b464d3d71e25317387fb6bf9e0c1071c9"
+    },
+    {
+      "path": "pause/c2/environment.txt",
+      "bytes": 382,
+      "sha256": "e2926d8cb468045d8aa028134821df2edc37b392600f9ae20775f00cdad20f4f"
+    },
+    {
+      "path": "pause/c3/e4_hwplc.csv",
+      "bytes": 225537,
+      "sha256": "fdeaa0cee9f61ff61e824266a72f2701a746f574be9e82b3297693d42bf32b09"
+    },
+    {
+      "path": "pause/c3/environment.txt",
+      "bytes": 382,
+      "sha256": "002a3c976d13f8f781c65535de8e1786b2a5dc9225e69c5f80c91feeeacf9efc"
+    }
+  ],
+  "environment_recorded_at_run_time": {},
+  "notes": [
+    "Copied from experiments/results/hwplc; harness logs not published."
+  ],
+  "manifest_written": "2026-12-27T14:22:31+00:00",
+  "not_recorded_at_run_time": [
+    "git commit",
+    "dependency versions beyond environment.txt",
+    "container image digests"
+  ],
+  "published_snapshot": "github.com/ProSoDiAC/LD1-execution-gap-xair (single-commit snapshot)"
+}

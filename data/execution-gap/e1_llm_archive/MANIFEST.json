@@ -1,0 +1,30 @@
+{
+  "manifest_version": 1,
+  "directory": "data/execution-gap/e1_llm_archive",
+  "kind": "retroactive",
+  "commands": [
+    "first E1-llm run with four paths (producer window only); superseded by e1_llm/, not used in the paper"
+  ],
+  "seeds": [],
+  "files": [
+    {
+      "path": "v1_producer_window/e1_llm.csv",
+      "bytes": 168839,
+      "sha256": "923d9c32d5b610a75f1f5b0cc88c005878e0fde2b6f53a353d99f05f545a35b8"
+    },
+    {
+      "path": "v1_producer_window/ollama_version.json",
+      "bytes": 20,
+      "sha256": "093419d15be1e553c8eff49d68abd145283f7550eaa422c94e65a1147d2120df"
+    }
+  ],
+  "environment_recorded_at_run_time": {},
+  "notes": [],
+  "manifest_written": "2026-12-27T14:22:31+00:00",
+  "not_recorded_at_run_time": [
+    "git commit",
+    "dependency versions beyond environment.txt",
+    "container image digests"
+  ],
+  "published_snapshot": "github.com/ProSoDiAC/LD1-execution-gap-xair (single-commit snapshot)"
+}

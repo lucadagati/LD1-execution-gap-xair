@@ -1,0 +1,4 @@
+{"controller": "hwplc.v on Digilent USB104 A7 (XC7A100T), scan 10 ms in one clock cycle at 100 MHz, UART 1 Mbaud, FTDI latency timer 1 ms",
+ "gateway": "Modbus TCP -> UART (hwplc_modbus.py)", "bridge": "Modbus polling every 5 ms -> XAIR",
+ "board": "StarFive VisionFive 2 v1.3B, 4 cores", "kernel": "7.0.0-43-generic", "loadavg": "1.20 1.20 0.84",
+ "campaign": 1, "aba_gap_ms": "15"}

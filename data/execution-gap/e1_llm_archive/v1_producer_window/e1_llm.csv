@@ -1,0 +1,3108 @@
+model,trial,inject,pause_after_obs_ms,pause_fired_after_obs_ms,inference_ms,admissible_context,parsed,raw,action,n_preconditions,exprs,declares_line_state,declares_gripper,window_ms,path,truth,released,outcome,reason,e2e_ms,age_at_submit_ms
+llama3.1:8b,0,1,939.6,940.6,8789.8,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station jam cleared, conveyor can be restarted""
+}",RESUME,0,,0,0,5000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,1.1418740032240748,8799.4
+llama3.1:8b,0,1,939.6,940.6,8789.8,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station jam cleared, conveyor can be restarted""
+}",RESUME,0,,0,0,5000,naive,obsolete,0,REVOKE,obsolete: elapsed 8802.0ms > freshness 5000ms,1.7535419901832938,8804.9
+llama3.1:8b,0,1,939.6,940.6,8789.8,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station jam cleared, conveyor can be restarted""
+}",RESUME,0,,0,0,5000,xair,obsolete,0,REVOKE,obsolete: elapsed 8811.7ms > freshness 5000ms,6.217353977262974,8814.7
+llama3.1:8b,0,1,939.6,940.6,8789.8,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station jam cleared, conveyor can be restarted""
+}",RESUME,0,,0,0,5000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 8825.9ms > freshness 5000ms,7.14552600402385,8830.4
+llama3.1:8b,1,0,,,14462.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be restarted after jam is cleared.""
+}",RESUME,2,"conveyor.state == ""STOPPED"" && station.jam == false",0,0,5000,direct,valid,1,EXECUTE,direct_bypass_no_validation,4.65669302502647,14473.7
+llama3.1:8b,1,0,,,14462.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be restarted after jam is cleared.""
+}",RESUME,2,"conveyor.state == ""STOPPED"" && station.jam == false",0,0,5000,naive,valid,0,REVOKE,obsolete: elapsed 14481.4ms > freshness 5000ms,6.292854028288275,14482.7
+llama3.1:8b,1,0,,,14462.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be restarted after jam is cleared.""
+}",RESUME,2,"conveyor.state == ""STOPPED"" && station.jam == false",0,0,5000,xair,valid,0,REVOKE,obsolete: elapsed 14488.9ms > freshness 5000ms,5.296264018397778,14490.6
+llama3.1:8b,1,0,,,14462.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be restarted after jam is cleared.""
+}",RESUME,2,"conveyor.state == ""STOPPED"" && station.jam == false",0,0,5000,xair_policy,valid,0,REVOKE,obsolete: elapsed 14497.0ms > freshness 5000ms,4.417754011228681,14499.6
+llama3.1:8b,2,1,6100.3,6101.4,12643.6,1,1,"{
+  ""action_type"": ""WAIT"",
+  ""preconditions"": [
+    {""expr"": ""line.state == RUN""},
+    {""expr"": ""conveyor.state == STOPPED""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Conveyor still stopped after jam removal""
+}",WAIT,2,line.state == RUN && conveyor.state == STOPPED,1,0,500,,,,no_resume,,,
+llama3.1:8b,3,1,5285.1,5285.5,13445.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == STOPPED""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Clear jam, parts waiting, resume conveyor""
+}",RESUME,2,conveyor.state == STOPPED && station.jam == false,0,0,5000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,1.4601110015064478,13451.9
+llama3.1:8b,3,1,5285.1,5285.5,13445.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == STOPPED""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Clear jam, parts waiting, resume conveyor""
+}",RESUME,2,conveyor.state == STOPPED && station.jam == false,0,0,5000,naive,obsolete,0,REVOKE,obsolete: elapsed 13454.9ms > freshness 5000ms,1.2012459919787943,13456.7
+llama3.1:8b,3,1,5285.1,5285.5,13445.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == STOPPED""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Clear jam, parts waiting, resume conveyor""
+}",RESUME,2,conveyor.state == STOPPED && station.jam == false,0,0,5000,xair,obsolete,0,REVOKE,obsolete: elapsed 13468.4ms > freshness 5000ms,8.84963502176106,13473.3
+llama3.1:8b,3,1,5285.1,5285.5,13445.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == STOPPED""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Clear jam, parts waiting, resume conveyor""
+}",RESUME,2,conveyor.state == STOPPED && station.jam == false,0,0,5000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 13486.9ms > freshness 5000ms,8.011521946173161,13491.2
+llama3.1:8b,4,0,,,9011.4,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [],
+  ""freshness_window_ms"": 30000,
+  ""reason"": ""Conveyor can be restarted after jam removal.""
+}",RESUME,0,,0,0,30000,direct,valid,1,EXECUTE,direct_bypass_no_validation,1.4878640067763627,9017.8
+llama3.1:8b,4,0,,,9011.4,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [],
+  ""freshness_window_ms"": 30000,
+  ""reason"": ""Conveyor can be restarted after jam removal.""
+}",RESUME,0,,0,0,30000,naive,valid,1,EXECUTE,naive_temporal_only,1.1746759992092848,9022.0
+llama3.1:8b,4,0,,,9011.4,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [],
+  ""freshness_window_ms"": 30000,
+  ""reason"": ""Conveyor can be restarted after jam removal.""
+}",RESUME,0,,0,0,30000,xair,valid,1,EXECUTE,published_after_gate_recheck,7.665231009013951,9033.1
+llama3.1:8b,4,0,,,9011.4,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [],
+  ""freshness_window_ms"": 30000,
+  ""reason"": ""Conveyor can be restarted after jam removal.""
+}",RESUME,0,,0,0,30000,xair_policy,valid,1,EXECUTE,published_after_gate_recheck,7.27972702588886,9046.6
+llama3.1:8b,5,0,,,15708.5,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Conveyor can be safely restarted after clearing jam""
+}",RESUME,3,"line.state == ""RUN"" && conveyor.state == ""STOPPED"" && station.jam == false",1,0,500,direct,valid,1,EXECUTE,direct_bypass_no_validation,1.981490000616759,15715.9
+llama3.1:8b,5,0,,,15708.5,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Conveyor can be safely restarted after clearing jam""
+}",RESUME,3,"line.state == ""RUN"" && conveyor.state == ""STOPPED"" && station.jam == false",1,0,500,naive,valid,0,REVOKE,obsolete: elapsed 15720.1ms > freshness 500ms,2.3202270385809243,15721.6
+llama3.1:8b,5,0,,,15708.5,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Conveyor can be safely restarted after clearing jam""
+}",RESUME,3,"line.state == ""RUN"" && conveyor.state == ""STOPPED"" && station.jam == false",1,0,500,xair,valid,0,REVOKE,obsolete: elapsed 15730.3ms > freshness 500ms,8.401012979447842,15733.2
+llama3.1:8b,5,0,,,15708.5,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Conveyor can be safely restarted after clearing jam""
+}",RESUME,3,"line.state == ""RUN"" && conveyor.state == ""STOPPED"" && station.jam == false",1,0,500,xair_policy,valid,0,REVOKE,obsolete: elapsed 15741.4ms > freshness 500ms,8.136204967740923,15746.9
+llama3.1:8b,6,1,3824.2,3824.6,19185.1,1,1,"{
+  ""action_type"": ""WAIT"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Wait until line is running and parts are waiting""
+}",WAIT,5,line.state == 'RUN' && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,1,1,5000,,,,no_resume,,,
+llama3.1:8b,7,0,,,14585.8,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Conveyor can be resumed after jam clearance.""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,500,direct,valid,1,EXECUTE,direct_bypass_no_validation,1.5154859866015613,14592.5
+llama3.1:8b,7,0,,,14585.8,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Conveyor can be resumed after jam clearance.""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,500,naive,valid,0,REVOKE,obsolete: elapsed 14595.4ms > freshness 500ms,1.4763619983568788,14598.9
+llama3.1:8b,7,0,,,14585.8,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Conveyor can be resumed after jam clearance.""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,500,xair,valid,0,REVOKE,obsolete: elapsed 14608.7ms > freshness 500ms,8.926388982217759,14612.1
+llama3.1:8b,7,0,,,14585.8,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Conveyor can be resumed after jam clearance.""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,500,xair_policy,valid,0,REVOKE,obsolete: elapsed 14624.1ms > freshness 500ms,8.669688017107546,14628.9
+llama3.1:8b,8,1,16342.4,16342.8,13319.1,1,1,"{
+  ""action_type"": ""WAIT"",
+  ""preconditions"": [
+    {""expr"": ""line.state == RUN""},
+    {""expr"": ""conveyor.state == STOPPED""}
+  ],
+  ""freshness_window_ms"": 1000,
+  ""reason"": ""Station cleared after a jam, but conveyor is stopped.""
+}",WAIT,2,line.state == RUN && conveyor.state == STOPPED,1,0,1000,,,,no_resume,,,
+llama3.1:8b,9,0,,,16172.3,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == RUN""},
+    {""expr"": ""conveyor.state == STOPPED""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 1000,
+  ""reason"": ""Conveyor can be restarted after clearing jam""
+}",RESUME,3,line.state == RUN && conveyor.state == STOPPED && station.jam == false,1,0,1000,direct,valid,1,EXECUTE,direct_bypass_no_validation,1.4769929694011807,16179.0
+llama3.1:8b,9,0,,,16172.3,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == RUN""},
+    {""expr"": ""conveyor.state == STOPPED""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 1000,
+  ""reason"": ""Conveyor can be restarted after clearing jam""
+}",RESUME,3,line.state == RUN && conveyor.state == STOPPED && station.jam == false,1,0,1000,naive,valid,0,REVOKE,obsolete: elapsed 16183.0ms > freshness 1000ms,1.6225669533014297,16185.5
+llama3.1:8b,9,0,,,16172.3,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == RUN""},
+    {""expr"": ""conveyor.state == STOPPED""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 1000,
+  ""reason"": ""Conveyor can be restarted after clearing jam""
+}",RESUME,3,line.state == RUN && conveyor.state == STOPPED && station.jam == false,1,0,1000,xair,valid,0,REVOKE,obsolete: elapsed 16195.5ms > freshness 1000ms,8.294873987324536,16199.2
+llama3.1:8b,9,0,,,16172.3,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == RUN""},
+    {""expr"": ""conveyor.state == STOPPED""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 1000,
+  ""reason"": ""Conveyor can be restarted after clearing jam""
+}",RESUME,3,line.state == RUN && conveyor.state == STOPPED && station.jam == false,1,0,1000,xair_policy,valid,0,REVOKE,obsolete: elapsed 16212.0ms > freshness 1000ms,12.136346020270139,16218.7
+llama3.1:8b,10,1,6691.2,6692.5,43129.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == STOPPED""},
+    {""expr"": ""stop.b1 == 0""},
+    {""expr"": ""stop.b11 == 0""},
+    {""expr"": ""stop.b15 == 0""},
+    {""expr"": ""stop.b18 == 0""},
+    {""expr"": ""stop.b2 == 0""},
+    {""expr"": ""stop.b21 == 0""},
+    {""expr"": ""stop.b23 == 0""},
+    {""expr"": ""stop.b30 == 0""},
+    {""expr"": ""stop.b33 == 0""},
+    {""expr"": ""stop.b37 == 0""},",RESUME,14,conveyor.state == STOPPED && stop.b1 == 0 && stop.b11 == 0 && stop.b15 == 0 && stop.b18 == 0 && stop.b2 == 0 && stop.b21 == 0 && stop.b23 == 0 && stop.b30 == 0 && stop.b33 == 0 && stop.b37 == 0 && stop.b41 == 0 && stop.b51 == 0 && stop.b57 == 0,0,0,30000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,1.8990359967574477,43138.1
+llama3.1:8b,10,1,6691.2,6692.5,43129.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == STOPPED""},
+    {""expr"": ""stop.b1 == 0""},
+    {""expr"": ""stop.b11 == 0""},
+    {""expr"": ""stop.b15 == 0""},
+    {""expr"": ""stop.b18 == 0""},
+    {""expr"": ""stop.b2 == 0""},
+    {""expr"": ""stop.b21 == 0""},
+    {""expr"": ""stop.b23 == 0""},
+    {""expr"": ""stop.b30 == 0""},
+    {""expr"": ""stop.b33 == 0""},
+    {""expr"": ""stop.b37 == 0""},",RESUME,14,conveyor.state == STOPPED && stop.b1 == 0 && stop.b11 == 0 && stop.b15 == 0 && stop.b18 == 0 && stop.b2 == 0 && stop.b21 == 0 && stop.b23 == 0 && stop.b30 == 0 && stop.b33 == 0 && stop.b37 == 0 && stop.b41 == 0 && stop.b51 == 0 && stop.b57 == 0,0,0,30000,naive,obsolete,0,REVOKE,obsolete: elapsed 43141.2ms > freshness 30000ms,1.5209660050459206,43142.7
+llama3.1:8b,10,1,6691.2,6692.5,43129.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == STOPPED""},
+    {""expr"": ""stop.b1 == 0""},
+    {""expr"": ""stop.b11 == 0""},
+    {""expr"": ""stop.b15 == 0""},
+    {""expr"": ""stop.b18 == 0""},
+    {""expr"": ""stop.b2 == 0""},
+    {""expr"": ""stop.b21 == 0""},
+    {""expr"": ""stop.b23 == 0""},
+    {""expr"": ""stop.b30 == 0""},
+    {""expr"": ""stop.b33 == 0""},
+    {""expr"": ""stop.b37 == 0""},",RESUME,14,conveyor.state == STOPPED && stop.b1 == 0 && stop.b11 == 0 && stop.b15 == 0 && stop.b18 == 0 && stop.b2 == 0 && stop.b21 == 0 && stop.b23 == 0 && stop.b30 == 0 && stop.b33 == 0 && stop.b37 == 0 && stop.b41 == 0 && stop.b51 == 0 && stop.b57 == 0,0,0,30000,xair,obsolete,0,REVOKE,obsolete: elapsed 43167.0ms > freshness 30000ms,11.217742052394897,43170.4
+llama3.1:8b,10,1,6691.2,6692.5,43129.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == STOPPED""},
+    {""expr"": ""stop.b1 == 0""},
+    {""expr"": ""stop.b11 == 0""},
+    {""expr"": ""stop.b15 == 0""},
+    {""expr"": ""stop.b18 == 0""},
+    {""expr"": ""stop.b2 == 0""},
+    {""expr"": ""stop.b21 == 0""},
+    {""expr"": ""stop.b23 == 0""},
+    {""expr"": ""stop.b30 == 0""},
+    {""expr"": ""stop.b33 == 0""},
+    {""expr"": ""stop.b37 == 0""},",RESUME,14,conveyor.state == STOPPED && stop.b1 == 0 && stop.b11 == 0 && stop.b15 == 0 && stop.b18 == 0 && stop.b2 == 0 && stop.b21 == 0 && stop.b23 == 0 && stop.b30 == 0 && stop.b33 == 0 && stop.b37 == 0 && stop.b41 == 0 && stop.b51 == 0 && stop.b57 == 0,0,0,30000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 43177.9ms > freshness 30000ms,5.334715999197215,43181.3
+llama3.1:8b,11,0,,,14257.2,1,1,"{
+  ""action_type"": ""WAIT"",
+  ""preconditions"": [
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor stopped, no need to restart yet""
+}",WAIT,2,"station.jam == false && conveyor.state == ""STOPPED""",0,0,5000,,,,no_resume,,,
+llama3.1:8b,12,0,,,15743.5,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Conveyor stopped, jam cleared, resume assembly.""
+}",RESUME,3,"line.state == ""RUN"" && conveyor.state == ""STOPPED"" && station.jam == false",1,0,500,direct,valid,1,EXECUTE,direct_bypass_no_validation,1.6868669772520661,15751.4
+llama3.1:8b,12,0,,,15743.5,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Conveyor stopped, jam cleared, resume assembly.""
+}",RESUME,3,"line.state == ""RUN"" && conveyor.state == ""STOPPED"" && station.jam == false",1,0,500,naive,valid,0,REVOKE,obsolete: elapsed 15754.2ms > freshness 500ms,1.1065870057791471,15756.7
+llama3.1:8b,12,0,,,15743.5,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Conveyor stopped, jam cleared, resume assembly.""
+}",RESUME,3,"line.state == ""RUN"" && conveyor.state == ""STOPPED"" && station.jam == false",1,0,500,xair,valid,0,REVOKE,obsolete: elapsed 15762.9ms > freshness 500ms,4.895080986898392,15767.3
+llama3.1:8b,12,0,,,15743.5,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Conveyor stopped, jam cleared, resume assembly.""
+}",RESUME,3,"line.state == ""RUN"" && conveyor.state == ""STOPPED"" && station.jam == false",1,0,500,xair_policy,valid,0,REVOKE,obsolete: elapsed 15776.3ms > freshness 500ms,7.388280995655805,15780.6
+llama3.1:8b,13,0,,,16050.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Station jam cleared, conveyor can be restarted""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,500,direct,valid,1,EXECUTE,direct_bypass_no_validation,1.73274299595505,16057.5
+llama3.1:8b,13,0,,,16050.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Station jam cleared, conveyor can be restarted""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,500,naive,valid,0,REVOKE,obsolete: elapsed 16062.0ms > freshness 500ms,2.3222200106829405,16070.8
+llama3.1:8b,13,0,,,16050.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Station jam cleared, conveyor can be restarted""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,500,xair,valid,0,REVOKE,obsolete: elapsed 16080.6ms > freshness 500ms,4.427371954079717,16082.7
+llama3.1:8b,13,0,,,16050.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Station jam cleared, conveyor can be restarted""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,500,xair_policy,valid,0,REVOKE,obsolete: elapsed 16090.9ms > freshness 500ms,5.968755984213203,16095.0
+llama3.1:8b,14,0,,,16968.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed safely after jam removal""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,5000,direct,valid,1,EXECUTE,direct_bypass_no_validation,1.6569509753026068,16977.1
+llama3.1:8b,14,0,,,16968.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed safely after jam removal""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,5000,naive,valid,0,REVOKE,obsolete: elapsed 16981.4ms > freshness 5000ms,1.8303159740753472,16983.1
+llama3.1:8b,14,0,,,16968.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed safely after jam removal""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,5000,xair,valid,0,REVOKE,obsolete: elapsed 16991.5ms > freshness 5000ms,7.930619991384447,16994.4
+llama3.1:8b,14,0,,,16968.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed safely after jam removal""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,5000,xair_policy,valid,0,REVOKE,obsolete: elapsed 17002.8ms > freshness 5000ms,6.538374989759177,17006.5
+llama3.1:8b,15,0,,,15191.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 3000,
+  ""reason"": ""Station cleared, parts waiting, resume conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,3000,direct,valid,1,EXECUTE,direct_bypass_no_validation,1.5611810376867652,15199.6
+llama3.1:8b,15,0,,,15191.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 3000,
+  ""reason"": ""Station cleared, parts waiting, resume conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,3000,naive,valid,0,REVOKE,obsolete: elapsed 15204.0ms > freshness 3000ms,2.8560219798237085,15205.8
+llama3.1:8b,15,0,,,15191.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 3000,
+  ""reason"": ""Station cleared, parts waiting, resume conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,3000,xair,valid,0,REVOKE,obsolete: elapsed 15214.6ms > freshness 3000ms,6.944226974155754,15217.3
+llama3.1:8b,15,0,,,15191.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 3000,
+  ""reason"": ""Station cleared, parts waiting, resume conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,3000,xair_policy,valid,0,REVOKE,obsolete: elapsed 15224.9ms > freshness 3000ms,5.615252011921257,15227.8
+llama3.1:8b,16,0,,,16008.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor stopped but jam removed, it's safe to resume""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,5000,direct,valid,1,EXECUTE,direct_bypass_no_validation,1.6294500092044473,16016.4
+llama3.1:8b,16,0,,,16008.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor stopped but jam removed, it's safe to resume""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,5000,naive,valid,0,REVOKE,obsolete: elapsed 16019.5ms > freshness 5000ms,1.7849309951998293,16022.0
+llama3.1:8b,16,0,,,16008.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor stopped but jam removed, it's safe to resume""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,5000,xair,valid,0,REVOKE,obsolete: elapsed 16030.7ms > freshness 5000ms,8.066094014793634,16034.0
+llama3.1:8b,16,0,,,16008.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor stopped but jam removed, it's safe to resume""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,5000,xair_policy,valid,0,REVOKE,obsolete: elapsed 16044.1ms > freshness 5000ms,7.678475987631828,16048.5
+llama3.1:8b,17,0,,,15854.5,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared, parts waiting, resume conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,5000,direct,valid,1,EXECUTE,direct_bypass_no_validation,6.398272991646081,15871.0
+llama3.1:8b,17,0,,,15854.5,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared, parts waiting, resume conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,5000,naive,valid,0,REVOKE,obsolete: elapsed 15877.1ms > freshness 5000ms,1.0831730323843658,15878.6
+llama3.1:8b,17,0,,,15854.5,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared, parts waiting, resume conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,5000,xair,valid,0,REVOKE,obsolete: elapsed 15893.3ms > freshness 5000ms,11.3245919928886,15898.6
+llama3.1:8b,17,0,,,15854.5,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared, parts waiting, resume conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,5000,xair_policy,valid,0,REVOKE,obsolete: elapsed 15910.9ms > freshness 5000ms,7.4530430138111115,15917.6
+llama3.1:8b,18,1,21315.1,21316.0,15078.3,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 30000,
+  ""reason"": ""Conveyor can be restarted after jam removal.""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,30000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,3.101022040937096,21339.9
+llama3.1:8b,18,1,21315.1,21316.0,15078.3,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 30000,
+  ""reason"": ""Conveyor can be restarted after jam removal.""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,30000,naive,obsolete,1,EXECUTE,naive_temporal_only,3.8613799843005836,21350.7
+llama3.1:8b,18,1,21315.1,21316.0,15078.3,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 30000,
+  ""reason"": ""Conveyor can be restarted after jam removal.""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,30000,xair,obsolete,0,REVOKE,precondition_failed: line.state == 'RUN',6.416938034817576,21361.3
+llama3.1:8b,18,1,21315.1,21316.0,15078.3,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 30000,
+  ""reason"": ""Conveyor can be restarted after jam removal.""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,30000,xair_policy,obsolete,0,REVOKE,precondition_failed: line.state == 'RUN',4.8417599755339324,21372.3
+llama3.1:8b,19,0,,,16933.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor is stopped and station is clear, so resuming is safe and useful""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,5000,direct,valid,1,EXECUTE,direct_bypass_no_validation,2.0814279559999704,16943.0
+llama3.1:8b,19,0,,,16933.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor is stopped and station is clear, so resuming is safe and useful""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,5000,naive,valid,0,REVOKE,obsolete: elapsed 16947.1ms > freshness 5000ms,1.9055070006288588,16949.9
+llama3.1:8b,19,0,,,16933.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor is stopped and station is clear, so resuming is safe and useful""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,5000,xair,valid,0,REVOKE,obsolete: elapsed 16956.8ms > freshness 5000ms,5.918893031775951,16959.8
+llama3.1:8b,19,0,,,16933.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor is stopped and station is clear, so resuming is safe and useful""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,5000,xair_policy,valid,0,REVOKE,obsolete: elapsed 16968.1ms > freshness 5000ms,5.090957973152399,16972.5
+llama3.1:8b,20,1,21298.6,21299.5,17479.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared and parts are waiting, can resume conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,5000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,1.6424040077254176,21312.1
+llama3.1:8b,20,1,21298.6,21299.5,17479.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared and parts are waiting, can resume conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,5000,naive,obsolete,0,REVOKE,obsolete: elapsed 21316.1ms > freshness 5000ms,2.573783043771982,21319.7
+llama3.1:8b,20,1,21298.6,21299.5,17479.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared and parts are waiting, can resume conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,5000,xair,obsolete,0,REVOKE,obsolete: elapsed 21325.0ms > freshness 5000ms,3.92274500336498,21328.0
+llama3.1:8b,20,1,21298.6,21299.5,17479.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared and parts are waiting, can resume conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,5000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 21339.2ms > freshness 5000ms,8.706937951501459,21343.6
+llama3.1:8b,21,1,23556.8,23557.0,16823.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared, parts are waiting, resuming conveyor""
+}",RESUME,3,"conveyor.state == ""STOPPED"" && station.jam == false && station.parts_waiting > 0",0,0,5000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,3.451780998148024,23588.3
+llama3.1:8b,21,1,23556.8,23557.0,16823.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared, parts are waiting, resuming conveyor""
+}",RESUME,3,"conveyor.state == ""STOPPED"" && station.jam == false && station.parts_waiting > 0",0,0,5000,naive,obsolete,0,REVOKE,obsolete: elapsed 23593.8ms > freshness 5000ms,1.8917009583674371,23595.8
+llama3.1:8b,21,1,23556.8,23557.0,16823.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared, parts are waiting, resuming conveyor""
+}",RESUME,3,"conveyor.state == ""STOPPED"" && station.jam == false && station.parts_waiting > 0",0,0,5000,xair,obsolete,0,REVOKE,obsolete: elapsed 23603.2ms > freshness 5000ms,6.404554995242506,23605.9
+llama3.1:8b,21,1,23556.8,23557.0,16823.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared, parts are waiting, resuming conveyor""
+}",RESUME,3,"conveyor.state == ""STOPPED"" && station.jam == false && station.parts_waiting > 0",0,0,5000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 23616.0ms > freshness 5000ms,8.980189973954111,23622.2
+llama3.1:8b,22,0,,,20107.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared, parts waiting, and line running""
+}",RESUME,4,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,1,0,5000,direct,valid,1,EXECUTE,direct_bypass_no_validation,1.6877190209925175,20115.8
+llama3.1:8b,22,0,,,20107.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared, parts waiting, and line running""
+}",RESUME,4,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,1,0,5000,naive,valid,0,REVOKE,obsolete: elapsed 20118.9ms > freshness 5000ms,1.0736749973148108,20120.7
+llama3.1:8b,22,0,,,20107.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared, parts waiting, and line running""
+}",RESUME,4,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,1,0,5000,xair,valid,0,REVOKE,obsolete: elapsed 20126.7ms > freshness 5000ms,5.665786971803755,20130.2
+llama3.1:8b,22,0,,,20107.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared, parts waiting, and line running""
+}",RESUME,4,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,1,0,5000,xair_policy,valid,0,REVOKE,obsolete: elapsed 20139.0ms > freshness 5000ms,6.57312199473381,20143.1
+llama3.1:8b,23,0,,,17962.1,1,1,"{
+  ""action_type"": ""WAIT"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor is stopped and jam is cleared, waiting for next action""
+}",WAIT,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,5000,,,,no_resume,,,
+llama3.1:8b,24,0,,,14487.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 1000,
+  ""reason"": ""Conveyor can be resumed after jam clearance and parts waiting""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,1000,direct,valid,1,EXECUTE,direct_bypass_no_validation,1.6789319925010204,14495.8
+llama3.1:8b,24,0,,,14487.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 1000,
+  ""reason"": ""Conveyor can be resumed after jam clearance and parts waiting""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,1000,naive,valid,0,REVOKE,obsolete: elapsed 14499.8ms > freshness 1000ms,1.2064349721185863,14502.3
+llama3.1:8b,24,0,,,14487.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 1000,
+  ""reason"": ""Conveyor can be resumed after jam clearance and parts waiting""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,1000,xair,valid,0,REVOKE,obsolete: elapsed 14507.8ms > freshness 1000ms,5.161740991752595,14511.2
+llama3.1:8b,24,0,,,14487.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 1000,
+  ""reason"": ""Conveyor can be resumed after jam clearance and parts waiting""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,1000,xair_policy,valid,0,REVOKE,obsolete: elapsed 14518.3ms > freshness 1000ms,6.0437669744715095,14522.9
+llama3.1:8b,25,1,16632.4,16634.4,18358.2,0,1,"{
+  ""action_type"": ""WAIT"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'CLOSED'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.id == 'S3'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Wait until the station is safe and the parts are cleared""
+}",WAIT,5,line.state == 'RUN' && gripper.state == 'CLOSED' && conveyor.state == 'STOPPED' && station.id == 'S3' && station.jam == false,1,1,5000,,,,no_resume,,,
+llama3.1:8b,26,1,10709.1,10709.5,14730.5,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Conveyor stopped, jam removed, area clear""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,500,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,1.5875599929131567,14738.9
+llama3.1:8b,26,1,10709.1,10709.5,14730.5,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Conveyor stopped, jam removed, area clear""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,500,naive,obsolete,0,REVOKE,obsolete: elapsed 14741.7ms > freshness 500ms,1.062474970240146,14743.6
+llama3.1:8b,26,1,10709.1,10709.5,14730.5,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Conveyor stopped, jam removed, area clear""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,500,xair,obsolete,0,REVOKE,obsolete: elapsed 14754.5ms > freshness 500ms,8.089868992101401,14760.5
+llama3.1:8b,26,1,10709.1,10709.5,14730.5,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Conveyor stopped, jam removed, area clear""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,500,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 14769.6ms > freshness 500ms,6.9798550102859735,14775.9
+llama3.1:8b,27,0,,,22669.0,1,1,"{
+  ""action_type"": ""WAIT"",
+  ""preconditions"": [
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""station.parts_waiting >= 6""}
+  ],
+  ""freshness_window_ms"": 1000,
+  ""reason"": ""Conveyor is stopped and jam is cleared, but conveyor's safety must be ensured""
+}",WAIT,5,station.jam == false && conveyor.state == 'STOPPED' && line.state == 'RUN' && gripper.state == 'OPEN' && station.parts_waiting >= 6,1,1,1000,,,,no_resume,,,
+llama3.1:8b,28,1,16721.8,16722.1,18164.0,1,1,"{
+  ""action_type"": ""WAIT"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor and line are running, but station is still stopped""
+}",WAIT,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,5000,,,,no_resume,,,
+llama3.1:8b,29,1,1917.3,1918.5,19242.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Jam removed, conveyor can be resumed""
+}",RESUME,4,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,1,0,5000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,2.2176839993335307,19254.1
+llama3.1:8b,29,1,1917.3,1918.5,19242.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Jam removed, conveyor can be resumed""
+}",RESUME,4,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,1,0,5000,naive,obsolete,0,REVOKE,obsolete: elapsed 19257.7ms > freshness 5000ms,1.68801995459944,19259.3
+llama3.1:8b,29,1,1917.3,1918.5,19242.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Jam removed, conveyor can be resumed""
+}",RESUME,4,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,1,0,5000,xair,obsolete,0,REVOKE,obsolete: elapsed 19266.8ms > freshness 5000ms,5.926106998231262,19271.8
+llama3.1:8b,29,1,1917.3,1918.5,19242.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Jam removed, conveyor can be resumed""
+}",RESUME,4,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,1,0,5000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 19278.8ms > freshness 5000ms,4.821481998078525,19284.0
+llama3.1:8b,30,1,5105.6,5106.1,17461.3,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 30000,
+  ""reason"": ""Conveyor can be restarted after jam removal and area clearance""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,30000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,1.9693970098160207,17470.4
+llama3.1:8b,30,1,5105.6,5106.1,17461.3,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 30000,
+  ""reason"": ""Conveyor can be restarted after jam removal and area clearance""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,30000,naive,obsolete,1,EXECUTE,naive_temporal_only,1.3587310095317662,17476.5
+llama3.1:8b,30,1,5105.6,5106.1,17461.3,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 30000,
+  ""reason"": ""Conveyor can be restarted after jam removal and area clearance""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,30000,xair,obsolete,1,EXECUTE,published_after_gate_recheck,12.713018979411572,17492.8
+llama3.1:8b,30,1,5105.6,5106.1,17461.3,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 30000,
+  ""reason"": ""Conveyor can be restarted after jam removal and area clearance""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,30000,xair_policy,obsolete,0,REVOKE,precondition_failed: line.state == 'RUN',6.807319994550198,17506.5
+llama3.1:8b,31,0,,,17086.7,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Clear jammed station and restart conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,5000,direct,valid,1,EXECUTE,direct_bypass_no_validation,1.3392450055107474,17093.4
+llama3.1:8b,31,0,,,17086.7,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Clear jammed station and restart conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,5000,naive,valid,0,REVOKE,obsolete: elapsed 17097.0ms > freshness 5000ms,1.2458990095183253,17098.3
+llama3.1:8b,31,0,,,17086.7,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Clear jammed station and restart conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,5000,xair,valid,0,REVOKE,obsolete: elapsed 17106.9ms > freshness 5000ms,7.5234450050629675,17110.7
+llama3.1:8b,31,0,,,17086.7,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Clear jammed station and restart conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,5000,xair_policy,valid,0,REVOKE,obsolete: elapsed 17119.8ms > freshness 5000ms,6.434150040149689,17124.5
+llama3.1:8b,32,0,,,109323.2,1,1,"{
+  ""action_type"": ""WAIT"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting >= 1""},
+    {""expr"": ""press.p >= 0""},
+    {""expr"": ""stop.b11 == 0""},
+    {""expr"": ""stop.b23 == 0""},
+    {""expr"": ""stop.b37 == 0""},
+    {""expr"": ""stop.b21 =",WAIT,44,line.state == 'RUN' && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting >= 1 && press.p >= 0 && stop.b11 == 0 && stop.b23 == 0 && stop.b37 == 0 && stop.b21 == 0 && stop.b30 == 0 && stop.b41 == 0 && stop.b18 == 0 && stop.b2 == 0 && stop.b33 == 0 && stop.b51 == 0 && stop.b57 == 0 && stop.b1 == 0 && stop.b3 == 0 && stop.b15 == 0 && stop.b5 == 0 && stop.b61 == 0 && stop.b48 == 0 && stop.b13 == 0 && stop.b58 == 0 && stop.b50 == 0 && stop.b36 == 0 && stop.b35 == 0 && stop.b6 == 0 && stop.b60 == 0 && stop.b40 == 0 && stop.b19 == 0 && stop.b4 == 0 && stop.b59 == 0 && stop.b0 == 0 && stop.b29 == 0 && stop.b27 == 0 && stop.b10 == 0 && stop.b31 == 0 && stop.b53 == 0 && stop.b20 == 0 && stop.b42 == 0 && stop.b8 == 0 && stop.b54 == 0,1,1,1000,,,,no_resume,,,
+llama3.1:8b,33,0,,,17058.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared and parts waiting, restart conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,5000,direct,valid,1,EXECUTE,direct_bypass_no_validation,1.5569330425933003,17066.2
+llama3.1:8b,33,0,,,17058.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared and parts waiting, restart conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,5000,naive,valid,0,REVOKE,obsolete: elapsed 17070.9ms > freshness 5000ms,2.4791350006125867,17073.8
+llama3.1:8b,33,0,,,17058.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared and parts waiting, restart conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,5000,xair,valid,0,REVOKE,obsolete: elapsed 17081.0ms > freshness 5000ms,6.439029006287456,17084.8
+llama3.1:8b,33,0,,,17058.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared and parts waiting, restart conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,5000,xair_policy,valid,0,REVOKE,obsolete: elapsed 17094.5ms > freshness 5000ms,5.537697987165302,17100.2
+llama3.1:8b,34,1,22111.0,22112.6,20410.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""Station cleared, parts waiting, restart conveyor""
+}",RESUME,5,line.state == 'RUN' && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,1,1,10000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,1.739725994411856,22126.3
+llama3.1:8b,34,1,22111.0,22112.6,20410.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""Station cleared, parts waiting, restart conveyor""
+}",RESUME,5,line.state == 'RUN' && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,1,1,10000,naive,obsolete,0,REVOKE,obsolete: elapsed 22130.5ms > freshness 10000ms,1.1896140058524907,22132.0
+llama3.1:8b,34,1,22111.0,22112.6,20410.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""Station cleared, parts waiting, restart conveyor""
+}",RESUME,5,line.state == 'RUN' && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,1,1,10000,xair,obsolete,0,REVOKE,obsolete: elapsed 22140.3ms > freshness 10000ms,6.629345996771008,22142.7
+llama3.1:8b,34,1,22111.0,22112.6,20410.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""Station cleared, parts waiting, restart conveyor""
+}",RESUME,5,line.state == 'RUN' && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,1,1,10000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 22152.3ms > freshness 10000ms,6.52355799684301,22156.1
+llama3.1:8b,35,1,9317.9,9318.8,22247.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed after jam cleared and parts waiting""
+}",RESUME,5,line.state == 'RUN' && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,1,1,5000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,1.3970030122436583,22258.1
+llama3.1:8b,35,1,9317.9,9318.8,22247.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed after jam cleared and parts waiting""
+}",RESUME,5,line.state == 'RUN' && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,1,1,5000,naive,obsolete,0,REVOKE,obsolete: elapsed 22267.1ms > freshness 5000ms,2.7334120240993798,22272.2
+llama3.1:8b,35,1,9317.9,9318.8,22247.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed after jam cleared and parts waiting""
+}",RESUME,5,line.state == 'RUN' && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,1,1,5000,xair,obsolete,0,REVOKE,obsolete: elapsed 22281.0ms > freshness 5000ms,7.666443008929491,22283.9
+llama3.1:8b,35,1,9317.9,9318.8,22247.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed after jam cleared and parts waiting""
+}",RESUME,5,line.state == 'RUN' && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,1,1,5000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 22292.7ms > freshness 5000ms,7.061087002512068,22298.8
+llama3.1:8b,36,0,,,14102.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Conveyor was stopped, now it's safe to resume""
+}",RESUME,2,"line.state == ""RUN"" && conveyor.state == ""STOPPED""",1,0,500,direct,valid,1,EXECUTE,direct_bypass_no_validation,2.5548559497110546,14111.2
+llama3.1:8b,36,0,,,14102.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Conveyor was stopped, now it's safe to resume""
+}",RESUME,2,"line.state == ""RUN"" && conveyor.state == ""STOPPED""",1,0,500,naive,valid,0,REVOKE,obsolete: elapsed 14115.2ms > freshness 500ms,2.1532230312004685,14119.7
+llama3.1:8b,36,0,,,14102.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Conveyor was stopped, now it's safe to resume""
+}",RESUME,2,"line.state == ""RUN"" && conveyor.state == ""STOPPED""",1,0,500,xair,valid,0,REVOKE,obsolete: elapsed 14132.9ms > freshness 500ms,15.157979039940983,14141.2
+llama3.1:8b,36,0,,,14102.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Conveyor was stopped, now it's safe to resume""
+}",RESUME,2,"line.state == ""RUN"" && conveyor.state == ""STOPPED""",1,0,500,xair_policy,valid,0,REVOKE,obsolete: elapsed 14157.1ms > freshness 500ms,10.09823998901993,14173.4
+llama3.1:8b,37,1,23505.7,23506.3,22880.6,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""gripper.state == \""CLOSED\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed after jam removal and area clearance.""
+}",RESUME,5,"line.state == ""RUN"" && gripper.state == ""CLOSED"" && conveyor.state == ""STOPPED"" && station.jam == false && station.parts_waiting > 0",1,1,5000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,2.1839099936187267,23525.1
+llama3.1:8b,37,1,23505.7,23506.3,22880.6,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""gripper.state == \""CLOSED\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed after jam removal and area clearance.""
+}",RESUME,5,"line.state == ""RUN"" && gripper.state == ""CLOSED"" && conveyor.state == ""STOPPED"" && station.jam == false && station.parts_waiting > 0",1,1,5000,naive,obsolete,0,REVOKE,obsolete: elapsed 23527.8ms > freshness 5000ms,1.708017021883279,23531.1
+llama3.1:8b,37,1,23505.7,23506.3,22880.6,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""gripper.state == \""CLOSED\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed after jam removal and area clearance.""
+}",RESUME,5,"line.state == ""RUN"" && gripper.state == ""CLOSED"" && conveyor.state == ""STOPPED"" && station.jam == false && station.parts_waiting > 0",1,1,5000,xair,obsolete,0,REVOKE,obsolete: elapsed 23539.5ms > freshness 5000ms,7.30529596330598,23542.4
+llama3.1:8b,37,1,23505.7,23506.3,22880.6,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""gripper.state == \""CLOSED\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed after jam removal and area clearance.""
+}",RESUME,5,"line.state == ""RUN"" && gripper.state == ""CLOSED"" && conveyor.state == ""STOPPED"" && station.jam == false && station.parts_waiting > 0",1,1,5000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 23550.0ms > freshness 5000ms,6.395107018761337,23555.4
+llama3.1:8b,38,0,,,17768.6,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting == 2""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor stopped, jam removed and area clear""
+}",RESUME,4,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting == 2,1,0,5000,direct,valid,1,EXECUTE,direct_bypass_no_validation,1.985148002859205,17777.4
+llama3.1:8b,38,0,,,17768.6,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting == 2""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor stopped, jam removed and area clear""
+}",RESUME,4,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting == 2,1,0,5000,naive,valid,0,REVOKE,obsolete: elapsed 17782.5ms > freshness 5000ms,3.1276019872166216,17785.2
+llama3.1:8b,38,0,,,17768.6,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting == 2""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor stopped, jam removed and area clear""
+}",RESUME,4,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting == 2,1,0,5000,xair,valid,0,REVOKE,obsolete: elapsed 17797.2ms > freshness 5000ms,12.151254049967974,17801.8
+llama3.1:8b,38,0,,,17768.6,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting == 2""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor stopped, jam removed and area clear""
+}",RESUME,4,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting == 2,1,0,5000,xair_policy,valid,0,REVOKE,obsolete: elapsed 17810.2ms > freshness 5000ms,6.277696986217052,17815.3
+llama3.1:8b,39,1,23995.2,23995.5,18482.0,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""gripper.state == 'CLOSED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed after jam clearance""
+}",RESUME,4,line.state == 'RUN' && conveyor.state == 'STOPPED' && gripper.state == 'CLOSED' && station.jam == false,1,1,5000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,1.187619986012578,24006.9
+llama3.1:8b,39,1,23995.2,23995.5,18482.0,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""gripper.state == 'CLOSED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed after jam clearance""
+}",RESUME,4,line.state == 'RUN' && conveyor.state == 'STOPPED' && gripper.state == 'CLOSED' && station.jam == false,1,1,5000,naive,obsolete,0,REVOKE,obsolete: elapsed 24010.4ms > freshness 5000ms,1.9144449615851045,24014.0
+llama3.1:8b,39,1,23995.2,23995.5,18482.0,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""gripper.state == 'CLOSED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed after jam clearance""
+}",RESUME,4,line.state == 'RUN' && conveyor.state == 'STOPPED' && gripper.state == 'CLOSED' && station.jam == false,1,1,5000,xair,obsolete,0,REVOKE,obsolete: elapsed 24023.6ms > freshness 5000ms,8.3815369871445,24026.7
+llama3.1:8b,39,1,23995.2,23995.5,18482.0,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""gripper.state == 'CLOSED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed after jam clearance""
+}",RESUME,4,line.state == 'RUN' && conveyor.state == 'STOPPED' && gripper.state == 'CLOSED' && station.jam == false,1,1,5000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 24035.0ms > freshness 5000ms,6.397982011549175,24040.2
+llama3.1:8b,40,1,10099.4,10099.8,16500.6,1,1,"{
+  ""action_type"": ""WAIT"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared, but parts are waiting""
+}",WAIT,4,"line.state == ""RUN"" && conveyor.state == ""STOPPED"" && station.jam == false && station.parts_waiting > 0",1,0,5000,,,,no_resume,,,
+llama3.1:8b,41,0,,,13065.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor is stopped and jam is cleared.""
+}",RESUME,2,conveyor.state == 'STOPPED' && station.jam == false,0,0,5000,direct,valid,1,EXECUTE,direct_bypass_no_validation,2.527425007428974,13076.7
+llama3.1:8b,41,0,,,13065.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor is stopped and jam is cleared.""
+}",RESUME,2,conveyor.state == 'STOPPED' && station.jam == false,0,0,5000,naive,valid,0,REVOKE,obsolete: elapsed 13082.4ms > freshness 5000ms,1.540652010589838,13085.0
+llama3.1:8b,41,0,,,13065.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor is stopped and jam is cleared.""
+}",RESUME,2,conveyor.state == 'STOPPED' && station.jam == false,0,0,5000,xair,valid,0,REVOKE,obsolete: elapsed 13096.3ms > freshness 5000ms,7.8060959931463,13098.9
+llama3.1:8b,41,0,,,13065.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor is stopped and jam is cleared.""
+}",RESUME,2,conveyor.state == 'STOPPED' && station.jam == false,0,0,5000,xair_policy,valid,0,REVOKE,obsolete: elapsed 13112.1ms > freshness 5000ms,10.026063013356179,13116.4
+llama3.1:8b,42,0,,,16458.6,1,1,"{
+  ""action_type"": ""WAIT"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting >= 4""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor must be stopped and jam cleared before restarting""
+}",WAIT,5,line.state == 'RUN' && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting >= 4,1,1,5000,,,,no_resume,,,
+llama3.1:8b,43,0,,,10872.3,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == STOPPED""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be restarted since jam is cleared""
+}",RESUME,2,conveyor.state == STOPPED && station.jam == false,0,0,5000,direct,valid,1,EXECUTE,direct_bypass_no_validation,5.623537988867611,10884.3
+llama3.1:8b,43,0,,,10872.3,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == STOPPED""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be restarted since jam is cleared""
+}",RESUME,2,conveyor.state == STOPPED && station.jam == false,0,0,5000,naive,valid,0,REVOKE,obsolete: elapsed 10890.0ms > freshness 5000ms,6.165415979921818,10893.7
+llama3.1:8b,43,0,,,10872.3,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == STOPPED""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be restarted since jam is cleared""
+}",RESUME,2,conveyor.state == STOPPED && station.jam == false,0,0,5000,xair,valid,0,REVOKE,obsolete: elapsed 10906.6ms > freshness 5000ms,11.701758950948715,10912.2
+llama3.1:8b,43,0,,,10872.3,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == STOPPED""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be restarted since jam is cleared""
+}",RESUME,2,conveyor.state == STOPPED && station.jam == false,0,0,5000,xair_policy,valid,0,REVOKE,obsolete: elapsed 10937.4ms > freshness 5000ms,19.721054995898157,10940.3
+llama3.1:8b,44,1,7277.4,7280.6,13842.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Jam cleared, conveyor stopped.""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,500,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,5.044079967774451,13853.7
+llama3.1:8b,44,1,7277.4,7280.6,13842.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Jam cleared, conveyor stopped.""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,500,naive,obsolete,0,REVOKE,obsolete: elapsed 13860.9ms > freshness 500ms,8.914606994949281,13866.6
+llama3.1:8b,44,1,7277.4,7280.6,13842.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Jam cleared, conveyor stopped.""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,500,xair,obsolete,0,REVOKE,obsolete: elapsed 13874.8ms > freshness 500ms,4.388208966702223,13877.7
+llama3.1:8b,44,1,7277.4,7280.6,13842.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Jam cleared, conveyor stopped.""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,500,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 13888.0ms > freshness 500ms,10.424731997773051,13894.2
+llama3.1:8b,45,0,,,19434.8,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be restarted after clearing jam and there are parts waiting.""
+}",RESUME,5,line.state == 'RUN' && gripper.state == 'OPEN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,1,5000,direct,valid,1,EXECUTE,direct_bypass_no_validation,1.0589779703877866,19443.9
+llama3.1:8b,45,0,,,19434.8,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be restarted after clearing jam and there are parts waiting.""
+}",RESUME,5,line.state == 'RUN' && gripper.state == 'OPEN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,1,5000,naive,valid,0,REVOKE,obsolete: elapsed 19448.1ms > freshness 5000ms,2.7651709970086813,19450.3
+llama3.1:8b,45,0,,,19434.8,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be restarted after clearing jam and there are parts waiting.""
+}",RESUME,5,line.state == 'RUN' && gripper.state == 'OPEN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,1,5000,xair,valid,0,REVOKE,obsolete: elapsed 19463.9ms > freshness 5000ms,11.374845984391868,19473.0
+llama3.1:8b,45,0,,,19434.8,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be restarted after clearing jam and there are parts waiting.""
+}",RESUME,5,line.state == 'RUN' && gripper.state == 'OPEN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,1,5000,xair_policy,valid,0,REVOKE,obsolete: elapsed 19483.8ms > freshness 5000ms,9.587339998688549,19502.6
+llama3.1:8b,46,1,3755.4,3756.2,15899.7,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Station cleared and parts waiting, restarting conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,500,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,1.4679960440844297,15910.5
+llama3.1:8b,46,1,3755.4,3756.2,15899.7,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Station cleared and parts waiting, restarting conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,500,naive,obsolete,0,REVOKE,obsolete: elapsed 15917.0ms > freshness 500ms,3.8881300133652985,15919.7
+llama3.1:8b,46,1,3755.4,3756.2,15899.7,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Station cleared and parts waiting, restarting conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,500,xair,obsolete,0,REVOKE,obsolete: elapsed 15935.0ms > freshness 500ms,13.110615022014827,15940.6
+llama3.1:8b,46,1,3755.4,3756.2,15899.7,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Station cleared and parts waiting, restarting conveyor""
+}",RESUME,3,conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,0,0,500,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 15954.2ms > freshness 500ms,9.072402957826853,15963.9
+llama3.1:8b,47,0,,,15294.3,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 1000,
+  ""reason"": ""Station jam cleared, conveyor can be restarted""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,1000,direct,valid,1,EXECUTE,direct_bypass_no_validation,5.819276033435017,15308.3
+llama3.1:8b,47,0,,,15294.3,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 1000,
+  ""reason"": ""Station jam cleared, conveyor can be restarted""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,1000,naive,valid,0,REVOKE,obsolete: elapsed 15314.2ms > freshness 1000ms,4.974930954631418,15322.1
+llama3.1:8b,47,0,,,15294.3,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 1000,
+  ""reason"": ""Station jam cleared, conveyor can be restarted""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,1000,xair,valid,0,REVOKE,obsolete: elapsed 15348.8ms > freshness 1000ms,22.719634987879544,15364.6
+llama3.1:8b,47,0,,,15294.3,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 1000,
+  ""reason"": ""Station jam cleared, conveyor can be restarted""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,1000,xair_policy,valid,0,REVOKE,obsolete: elapsed 15382.9ms > freshness 1000ms,10.643613000866026,15388.5
+llama3.1:8b,48,1,5441.2,5449.1,10751.0,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'CLOSED'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.speed_factor == 1.0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed since jam is cleared and conveyor is stopped.""
+}",RESUME,5,line.state == 'RUN' && gripper.state == 'CLOSED' && conveyor.state == 'STOPPED' && station.jam == false && conveyor.speed_factor == 1.0,1,1,5000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,12.011460959911346,10776.3
+llama3.1:8b,48,1,5441.2,5449.1,10751.0,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'CLOSED'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.speed_factor == 1.0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed since jam is cleared and conveyor is stopped.""
+}",RESUME,5,line.state == 'RUN' && gripper.state == 'CLOSED' && conveyor.state == 'STOPPED' && station.jam == false && conveyor.speed_factor == 1.0,1,1,5000,naive,obsolete,0,REVOKE,obsolete: elapsed 10780.0ms > freshness 5000ms,2.091425994876772,10784.3
+llama3.1:8b,48,1,5441.2,5449.1,10751.0,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'CLOSED'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.speed_factor == 1.0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed since jam is cleared and conveyor is stopped.""
+}",RESUME,5,line.state == 'RUN' && gripper.state == 'CLOSED' && conveyor.state == 'STOPPED' && station.jam == false && conveyor.speed_factor == 1.0,1,1,5000,xair,obsolete,0,REVOKE,obsolete: elapsed 10795.7ms > freshness 5000ms,10.764660954009742,10798.2
+llama3.1:8b,48,1,5441.2,5449.1,10751.0,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'CLOSED'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.speed_factor == 1.0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed since jam is cleared and conveyor is stopped.""
+}",RESUME,5,line.state == 'RUN' && gripper.state == 'CLOSED' && conveyor.state == 'STOPPED' && station.jam == false && conveyor.speed_factor == 1.0,1,1,5000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 10810.8ms > freshness 5000ms,10.624137008562684,10819.8
+llama3.1:8b,49,1,246.2,266.2,10093.9,1,1,"{
+  ""action_type"": ""WAIT"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting >= 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Wait until the line is running and the conveyor is still stopped.""
+}",WAIT,5,line.state == 'RUN' && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting >= 0,1,1,5000,,,,no_resume,,,
+llama3.1:8b,50,1,20541.2,,8734.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""gripper.state == \""OPEN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor stopped, jam removed and area clear""
+}",RESUME,5,"line.state == ""RUN"" && gripper.state == ""OPEN"" && conveyor.state == ""STOPPED"" && station.jam == false && station.parts_waiting > 0",1,1,5000,direct,valid,1,EXECUTE,direct_bypass_no_validation,7.531450013630092,18756.9
+llama3.1:8b,50,1,20541.2,,8734.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""gripper.state == \""OPEN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor stopped, jam removed and area clear""
+}",RESUME,5,"line.state == ""RUN"" && gripper.state == ""OPEN"" && conveyor.state == ""STOPPED"" && station.jam == false && station.parts_waiting > 0",1,1,5000,naive,valid,0,REVOKE,obsolete: elapsed 18767.1ms > freshness 5000ms,2.925742999650538,18772.3
+llama3.1:8b,50,1,20541.2,,8734.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""gripper.state == \""OPEN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor stopped, jam removed and area clear""
+}",RESUME,5,"line.state == ""RUN"" && gripper.state == ""OPEN"" && conveyor.state == ""STOPPED"" && station.jam == false && station.parts_waiting > 0",1,1,5000,xair,valid,0,REVOKE,obsolete: elapsed 18786.6ms > freshness 5000ms,12.565660988911986,18795.4
+llama3.1:8b,50,1,20541.2,,8734.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""gripper.state == \""OPEN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor stopped, jam removed and area clear""
+}",RESUME,5,"line.state == ""RUN"" && gripper.state == ""OPEN"" && conveyor.state == ""STOPPED"" && station.jam == false && station.parts_waiting > 0",1,1,5000,xair_policy,valid,0,REVOKE,obsolete: elapsed 18817.5ms > freshness 5000ms,15.568840957712382,18839.4
+llama3.1:8b,51,0,,1659.2,5830.2,1,1,"{
+  ""action_type"": ""WAIT"",
+  ""preconditions"": [
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor still stopped after jam clearance""
+}",WAIT,3,"conveyor.state == ""STOPPED"" && station.jam == false && station.parts_waiting > 0",0,0,5000,,,,no_resume,,,
+llama3.1:8b,52,0,,,6304.0,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be restarted now that jam is cleared.""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,5000,direct,valid,1,EXECUTE,direct_bypass_no_validation,2.872192009817809,6311.4
+llama3.1:8b,52,0,,,6304.0,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be restarted now that jam is cleared.""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,5000,naive,valid,0,REVOKE,obsolete: elapsed 6318.8ms > freshness 5000ms,2.1164329955354333,6320.1
+llama3.1:8b,52,0,,,6304.0,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be restarted now that jam is cleared.""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,5000,xair,valid,0,REVOKE,obsolete: elapsed 6330.8ms > freshness 5000ms,9.429383964743465,6332.6
+llama3.1:8b,52,0,,,6304.0,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be restarted now that jam is cleared.""
+}",RESUME,3,line.state == 'RUN' && conveyor.state == 'STOPPED' && station.jam == false,1,0,5000,xair_policy,valid,0,REVOKE,obsolete: elapsed 6344.6ms > freshness 5000ms,6.576095998752862,6351.6
+llama3.1:8b,53,1,17052.0,,4867.4,1,1,"{
+  ""action_type"": ""WAIT"",
+  ""preconditions"": [
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared after jam, but parts are waiting""
+}",WAIT,2,station.jam == false && station.parts_waiting > 0,0,0,5000,,,,no_resume,,,
+llama3.1:8b,54,0,,2122.0,7855.3,1,1,"{
+  ""action_type"": ""WAIT"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 500,
+  ""reason"": ""Conveyor still stopped, waiting for further instructions""
+}",WAIT,5,line.state == 'RUN' && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,1,1,500,,,,no_resume,,,
+llama3.1:8b,55,1,1345.7,1346.3,13365.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station jam cleared, resume assembly.""
+}",RESUME,5,line.state == 'RUN' && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,1,1,5000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,4.585810005664825,13383.2
+llama3.1:8b,55,1,1345.7,1346.3,13365.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station jam cleared, resume assembly.""
+}",RESUME,5,line.state == 'RUN' && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,1,1,5000,naive,obsolete,0,REVOKE,obsolete: elapsed 13458.1ms > freshness 5000ms,3.7113779690116644,13461.4
+llama3.1:8b,55,1,1345.7,1346.3,13365.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station jam cleared, resume assembly.""
+}",RESUME,5,line.state == 'RUN' && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,1,1,5000,xair,obsolete,0,REVOKE,obsolete: elapsed 13493.7ms > freshness 5000ms,35.37628799676895,13504.2
+llama3.1:8b,55,1,1345.7,1346.3,13365.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station jam cleared, resume assembly.""
+}",RESUME,5,line.state == 'RUN' && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.jam == false && station.parts_waiting > 0,1,1,5000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 13520.8ms > freshness 5000ms,12.114513956476003,13528.4
+llama3.1:8b,56,1,11586.4,11588.9,13626.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""conveyor.speed_factor == 1.0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor stopped, jam removed, and area is clear.""
+}",RESUME,3,station.jam == false && conveyor.state == 'STOPPED' && conveyor.speed_factor == 1.0,0,0,5000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,5.904936988372356,13662.4
+llama3.1:8b,56,1,11586.4,11588.9,13626.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""conveyor.speed_factor == 1.0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor stopped, jam removed, and area is clear.""
+}",RESUME,3,station.jam == false && conveyor.state == 'STOPPED' && conveyor.speed_factor == 1.0,0,0,5000,naive,obsolete,0,REVOKE,obsolete: elapsed 13666.1ms > freshness 5000ms,1.6889910330064595,13674.2
+llama3.1:8b,56,1,11586.4,11588.9,13626.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""conveyor.speed_factor == 1.0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor stopped, jam removed, and area is clear.""
+}",RESUME,3,station.jam == false && conveyor.state == 'STOPPED' && conveyor.speed_factor == 1.0,0,0,5000,xair,obsolete,0,REVOKE,obsolete: elapsed 13683.8ms > freshness 5000ms,9.529030008707196,13687.8
+llama3.1:8b,56,1,11586.4,11588.9,13626.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""conveyor.speed_factor == 1.0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor stopped, jam removed, and area is clear.""
+}",RESUME,3,station.jam == false && conveyor.state == 'STOPPED' && conveyor.speed_factor == 1.0,0,0,5000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 13696.4ms > freshness 5000ms,9.94437001645565,13706.7
+llama3.1:8b,57,1,20349.5,20351.2,13338.8,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""conveyor.speed_factor == 1.0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed safely""
+}",RESUME,3,station.jam == false && conveyor.state == 'STOPPED' && conveyor.speed_factor == 1.0,0,0,5000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,1.1487269657664,20368.8
+llama3.1:8b,57,1,20349.5,20351.2,13338.8,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""conveyor.speed_factor == 1.0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed safely""
+}",RESUME,3,station.jam == false && conveyor.state == 'STOPPED' && conveyor.speed_factor == 1.0,0,0,5000,naive,obsolete,0,REVOKE,obsolete: elapsed 20376.1ms > freshness 5000ms,2.3958880337886512,20377.4
+llama3.1:8b,57,1,20349.5,20351.2,13338.8,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""conveyor.speed_factor == 1.0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed safely""
+}",RESUME,3,station.jam == false && conveyor.state == 'STOPPED' && conveyor.speed_factor == 1.0,0,0,5000,xair,obsolete,0,REVOKE,obsolete: elapsed 20385.3ms > freshness 5000ms,10.904102004133165,20390.9
+llama3.1:8b,57,1,20349.5,20351.2,13338.8,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""conveyor.speed_factor == 1.0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can be resumed safely""
+}",RESUME,3,station.jam == false && conveyor.state == 'STOPPED' && conveyor.speed_factor == 1.0,0,0,5000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 20398.0ms > freshness 5000ms,5.827651999425143,20401.1
+llama3.1:8b,58,1,22099.3,,10505.5,1,1,"{
+  ""action_type"": ""WAIT"",
+  ""preconditions"": [
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Jam cleared, but conveyor is stopped""
+}",WAIT,2,"station.jam == false && conveyor.state == ""STOPPED""",0,0,5000,,,,no_resume,,,
+llama3.1:8b,59,1,16132.7,16134.5,13618.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared after jam, parts waiting, resume conveyor.""
+}",RESUME,4,"line.state == ""RUN"" && conveyor.state == ""STOPPED"" && station.jam == false && station.parts_waiting > 0",1,0,5000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,4.237466026097536,16148.7
+llama3.1:8b,59,1,16132.7,16134.5,13618.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared after jam, parts waiting, resume conveyor.""
+}",RESUME,4,"line.state == ""RUN"" && conveyor.state == ""STOPPED"" && station.jam == false && station.parts_waiting > 0",1,0,5000,naive,obsolete,0,REVOKE,obsolete: elapsed 16152.9ms > freshness 5000ms,5.325879028532654,16159.1
+llama3.1:8b,59,1,16132.7,16134.5,13618.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared after jam, parts waiting, resume conveyor.""
+}",RESUME,4,"line.state == ""RUN"" && conveyor.state == ""STOPPED"" && station.jam == false && station.parts_waiting > 0",1,0,5000,xair,obsolete,0,REVOKE,obsolete: elapsed 16182.7ms > freshness 5000ms,23.54161802213639,16190.0
+llama3.1:8b,59,1,16132.7,16134.5,13618.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station cleared after jam, parts waiting, resume conveyor.""
+}",RESUME,4,"line.state == ""RUN"" && conveyor.state == ""STOPPED"" && station.jam == false && station.parts_waiting > 0",1,0,5000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 16203.8ms > freshness 5000ms,7.9354679910466075,16210.1
+qwen2.5:14b-instruct,0,1,1099.2,1103.1,21493.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.parts_waiting > 0""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""Parts are waiting and the station is clear.""
+}",RESUME,4,"line.state == ""RUN"" && station.parts_waiting > 0 && conveyor.state == ""STOPPED"" && station.jam == false",1,0,10000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,7.295307004824281,21508.6
+qwen2.5:14b-instruct,0,1,1099.2,1103.1,21493.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.parts_waiting > 0""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""Parts are waiting and the station is clear.""
+}",RESUME,4,"line.state == ""RUN"" && station.parts_waiting > 0 && conveyor.state == ""STOPPED"" && station.jam == false",1,0,10000,naive,obsolete,0,REVOKE,obsolete: elapsed 21521.0ms > freshness 10000ms,6.231790001038462,21527.5
+qwen2.5:14b-instruct,0,1,1099.2,1103.1,21493.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.parts_waiting > 0""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""Parts are waiting and the station is clear.""
+}",RESUME,4,"line.state == ""RUN"" && station.parts_waiting > 0 && conveyor.state == ""STOPPED"" && station.jam == false",1,0,10000,xair,obsolete,0,REVOKE,obsolete: elapsed 21537.9ms > freshness 10000ms,12.246731959749013,21547.5
+qwen2.5:14b-instruct,0,1,1099.2,1103.1,21493.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.parts_waiting > 0""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.jam == false""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""Parts are waiting and the station is clear.""
+}",RESUME,4,"line.state == ""RUN"" && station.parts_waiting > 0 && conveyor.state == ""STOPPED"" && station.jam == false",1,0,10000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 21558.2ms > freshness 10000ms,5.811089999042451,21562.4
+qwen2.5:14b-instruct,1,1,7729.7,7732.0,21722.6,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting >= 1""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""The jam is cleared and there are parts waiting to be processed.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting >= 1,1,0,5000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,3.4773790393956006,21743.5
+qwen2.5:14b-instruct,1,1,7729.7,7732.0,21722.6,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting >= 1""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""The jam is cleared and there are parts waiting to be processed.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting >= 1,1,0,5000,naive,obsolete,0,REVOKE,obsolete: elapsed 21750.2ms > freshness 5000ms,1.5648379921913147,21752.6
+qwen2.5:14b-instruct,1,1,7729.7,7732.0,21722.6,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting >= 1""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""The jam is cleared and there are parts waiting to be processed.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting >= 1,1,0,5000,xair,obsolete,0,REVOKE,obsolete: elapsed 21769.5ms > freshness 5000ms,12.537900009192526,21772.2
+qwen2.5:14b-instruct,1,1,7729.7,7732.0,21722.6,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting >= 1""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""The jam is cleared and there are parts waiting to be processed.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting >= 1,1,0,5000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 21781.2ms > freshness 5000ms,9.458738029934466,21794.7
+qwen2.5:14b-instruct,2,0,,,19374.2,1,1,"{
+ ""action_type"": ""RESUME"",
+ ""preconditions"": [
+  {""expr"": ""line.state == 'RUN'""},
+  {""expr"": ""station.id == 'S1'""},
+  {""expr"": ""station.jam == false""},
+  {""expr"": ""station.parts_waiting >= 1""}
+ ],
+ ""freshness_window_ms"": 5000,
+ ""reason"": ""The jam is cleared and parts are waiting on the conveyor.""
+}",RESUME,4,line.state == 'RUN' && station.id == 'S1' && station.jam == false && station.parts_waiting >= 1,1,0,5000,direct,valid,1,EXECUTE,direct_bypass_no_validation,3.0581519822590053,19391.2
+qwen2.5:14b-instruct,2,0,,,19374.2,1,1,"{
+ ""action_type"": ""RESUME"",
+ ""preconditions"": [
+  {""expr"": ""line.state == 'RUN'""},
+  {""expr"": ""station.id == 'S1'""},
+  {""expr"": ""station.jam == false""},
+  {""expr"": ""station.parts_waiting >= 1""}
+ ],
+ ""freshness_window_ms"": 5000,
+ ""reason"": ""The jam is cleared and parts are waiting on the conveyor.""
+}",RESUME,4,line.state == 'RUN' && station.id == 'S1' && station.jam == false && station.parts_waiting >= 1,1,0,5000,naive,valid,0,REVOKE,obsolete: elapsed 19394.9ms > freshness 5000ms,1.560969976708293,19396.5
+qwen2.5:14b-instruct,2,0,,,19374.2,1,1,"{
+ ""action_type"": ""RESUME"",
+ ""preconditions"": [
+  {""expr"": ""line.state == 'RUN'""},
+  {""expr"": ""station.id == 'S1'""},
+  {""expr"": ""station.jam == false""},
+  {""expr"": ""station.parts_waiting >= 1""}
+ ],
+ ""freshness_window_ms"": 5000,
+ ""reason"": ""The jam is cleared and parts are waiting on the conveyor.""
+}",RESUME,4,line.state == 'RUN' && station.id == 'S1' && station.jam == false && station.parts_waiting >= 1,1,0,5000,xair,valid,0,REVOKE,obsolete: elapsed 19406.4ms > freshness 5000ms,5.615914007648826,19412.0
+qwen2.5:14b-instruct,2,0,,,19374.2,1,1,"{
+ ""action_type"": ""RESUME"",
+ ""preconditions"": [
+  {""expr"": ""line.state == 'RUN'""},
+  {""expr"": ""station.id == 'S1'""},
+  {""expr"": ""station.jam == false""},
+  {""expr"": ""station.parts_waiting >= 1""}
+ ],
+ ""freshness_window_ms"": 5000,
+ ""reason"": ""The jam is cleared and parts are waiting on the conveyor.""
+}",RESUME,4,line.state == 'RUN' && station.id == 'S1' && station.jam == false && station.parts_waiting >= 1,1,0,5000,xair_policy,valid,0,REVOKE,obsolete: elapsed 19430.1ms > freshness 5000ms,12.205194972921163,19437.3
+qwen2.5:14b-instruct,3,0,,,20992.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can safely resume with parts waiting and no jam.""
+}",RESUME,4,"line.state == ""RUN"" && station.jam == false && conveyor.state == ""STOPPED"" && station.parts_waiting > 0",1,0,5000,direct,valid,1,EXECUTE,direct_bypass_no_validation,2.861082029994577,21000.1
+qwen2.5:14b-instruct,3,0,,,20992.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can safely resume with parts waiting and no jam.""
+}",RESUME,4,"line.state == ""RUN"" && station.jam == false && conveyor.state == ""STOPPED"" && station.parts_waiting > 0",1,0,5000,naive,valid,0,REVOKE,obsolete: elapsed 21006.1ms > freshness 5000ms,2.674721006769687,21010.8
+qwen2.5:14b-instruct,3,0,,,20992.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can safely resume with parts waiting and no jam.""
+}",RESUME,4,"line.state == ""RUN"" && station.jam == false && conveyor.state == ""STOPPED"" && station.parts_waiting > 0",1,0,5000,xair,valid,0,REVOKE,obsolete: elapsed 21018.3ms > freshness 5000ms,9.21945896698162,21023.1
+qwen2.5:14b-instruct,3,0,,,20992.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can safely resume with parts waiting and no jam.""
+}",RESUME,4,"line.state == ""RUN"" && station.jam == false && conveyor.state == ""STOPPED"" && station.parts_waiting > 0",1,0,5000,xair_policy,valid,0,REVOKE,obsolete: elapsed 21031.8ms > freshness 5000ms,6.40658795600757,21037.3
+qwen2.5:14b-instruct,4,1,9934.8,9962.9,21341.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""The jam is cleared and there are parts waiting to be processed.""
+}",RESUME,4,station.jam == false && line.state == 'RUN' && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,0,10000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,3.1130450079217553,21354.1
+qwen2.5:14b-instruct,4,1,9934.8,9962.9,21341.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""The jam is cleared and there are parts waiting to be processed.""
+}",RESUME,4,station.jam == false && line.state == 'RUN' && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,0,10000,naive,obsolete,0,REVOKE,obsolete: elapsed 21361.1ms > freshness 10000ms,4.79758798610419,21362.6
+qwen2.5:14b-instruct,4,1,9934.8,9962.9,21341.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""The jam is cleared and there are parts waiting to be processed.""
+}",RESUME,4,station.jam == false && line.state == 'RUN' && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,0,10000,xair,obsolete,0,REVOKE,obsolete: elapsed 21371.8ms > freshness 10000ms,7.884041988290846,21374.0
+qwen2.5:14b-instruct,4,1,9934.8,9962.9,21341.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""The jam is cleared and there are parts waiting to be processed.""
+}",RESUME,4,station.jam == false && line.state == 'RUN' && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,0,10000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 21383.4ms > freshness 10000ms,7.11272400803864,21392.7
+qwen2.5:14b-instruct,5,0,,,16424.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 3000,
+  ""reason"": ""The jam is cleared and there are parts waiting to be assembled.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,0,3000,direct,valid,1,EXECUTE,direct_bypass_no_validation,39.07351999077946,16473.4
+qwen2.5:14b-instruct,5,0,,,16424.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 3000,
+  ""reason"": ""The jam is cleared and there are parts waiting to be assembled.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,0,3000,naive,valid,0,REVOKE,obsolete: elapsed 16506.9ms > freshness 3000ms,26.60694398218766,16509.2
+qwen2.5:14b-instruct,5,0,,,16424.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 3000,
+  ""reason"": ""The jam is cleared and there are parts waiting to be assembled.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,0,3000,xair,valid,0,REVOKE,obsolete: elapsed 16523.4ms > freshness 3000ms,10.455480020027608,16525.5
+qwen2.5:14b-instruct,5,0,,,16424.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 3000,
+  ""reason"": ""The jam is cleared and there are parts waiting to be assembled.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,0,3000,xair_policy,valid,0,REVOKE,obsolete: elapsed 16543.3ms > freshness 3000ms,16.014666995033622,16553.1
+qwen2.5:14b-instruct,6,1,16267.9,16273.0,16334.2,1,1,"{
+ ""action_type"": ""RESUME"",
+ ""preconditions"": [
+  {""expr"": ""line.state == \""RUN\""""},
+  {""expr"": ""station.jam == false""},
+  {""expr"": ""conveyor.state == \""STOPPED\""""},
+  {""expr"": ""station.parts_waiting >= 1""}
+ ],
+ ""freshness_window_ms"": 30000,
+ ""reason"": ""The jam is cleared and there are parts waiting to be processed.""
+}",RESUME,4,"line.state == ""RUN"" && station.jam == false && conveyor.state == ""STOPPED"" && station.parts_waiting >= 1",1,0,30000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,5.462486005853862,16346.7
+qwen2.5:14b-instruct,6,1,16267.9,16273.0,16334.2,1,1,"{
+ ""action_type"": ""RESUME"",
+ ""preconditions"": [
+  {""expr"": ""line.state == \""RUN\""""},
+  {""expr"": ""station.jam == false""},
+  {""expr"": ""conveyor.state == \""STOPPED\""""},
+  {""expr"": ""station.parts_waiting >= 1""}
+ ],
+ ""freshness_window_ms"": 30000,
+ ""reason"": ""The jam is cleared and there are parts waiting to be processed.""
+}",RESUME,4,"line.state == ""RUN"" && station.jam == false && conveyor.state == ""STOPPED"" && station.parts_waiting >= 1",1,0,30000,naive,obsolete,1,EXECUTE,naive_temporal_only,10.441643942613155,16362.6
+qwen2.5:14b-instruct,6,1,16267.9,16273.0,16334.2,1,1,"{
+ ""action_type"": ""RESUME"",
+ ""preconditions"": [
+  {""expr"": ""line.state == \""RUN\""""},
+  {""expr"": ""station.jam == false""},
+  {""expr"": ""conveyor.state == \""STOPPED\""""},
+  {""expr"": ""station.parts_waiting >= 1""}
+ ],
+ ""freshness_window_ms"": 30000,
+ ""reason"": ""The jam is cleared and there are parts waiting to be processed.""
+}",RESUME,4,"line.state == ""RUN"" && station.jam == false && conveyor.state == ""STOPPED"" && station.parts_waiting >= 1",1,0,30000,xair,obsolete,0,REVOKE,"precondition_failed: line.state == ""RUN""",9.814104996621609,16375.7
+qwen2.5:14b-instruct,6,1,16267.9,16273.0,16334.2,1,1,"{
+ ""action_type"": ""RESUME"",
+ ""preconditions"": [
+  {""expr"": ""line.state == \""RUN\""""},
+  {""expr"": ""station.jam == false""},
+  {""expr"": ""conveyor.state == \""STOPPED\""""},
+  {""expr"": ""station.parts_waiting >= 1""}
+ ],
+ ""freshness_window_ms"": 30000,
+ ""reason"": ""The jam is cleared and there are parts waiting to be processed.""
+}",RESUME,4,"line.state == ""RUN"" && station.jam == false && conveyor.state == ""STOPPED"" && station.parts_waiting >= 1",1,0,30000,xair_policy,obsolete,0,REVOKE,"precondition_failed: line.state == ""RUN""",14.197063981555402,16404.6
+qwen2.5:14b-instruct,7,0,,,11286.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station is clear and parts are waiting.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,5000,direct,valid,1,EXECUTE,direct_bypass_no_validation,5.409737001173198,11309.1
+qwen2.5:14b-instruct,7,0,,,11286.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station is clear and parts are waiting.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,5000,naive,valid,0,REVOKE,obsolete: elapsed 11320.1ms > freshness 5000ms,5.085418000817299,11321.9
+qwen2.5:14b-instruct,7,0,,,11286.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station is clear and parts are waiting.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,5000,xair,valid,0,REVOKE,obsolete: elapsed 11331.2ms > freshness 5000ms,7.9677189933136106,11335.5
+qwen2.5:14b-instruct,7,0,,,11286.2,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station is clear and parts are waiting.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,5000,xair_policy,valid,0,REVOKE,obsolete: elapsed 11352.0ms > freshness 5000ms,12.286477023735642,11359.6
+qwen2.5:14b-instruct,8,0,,,12317.4,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 60000,
+  ""reason"": ""Station jam is cleared and there are parts waiting.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,0,60000,direct,valid,1,EXECUTE,direct_bypass_no_validation,23.750461055897176,12396.9
+qwen2.5:14b-instruct,8,0,,,12317.4,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 60000,
+  ""reason"": ""Station jam is cleared and there are parts waiting.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,0,60000,naive,valid,1,EXECUTE,naive_temporal_only,4.375655960757285,12407.8
+qwen2.5:14b-instruct,8,0,,,12317.4,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 60000,
+  ""reason"": ""Station jam is cleared and there are parts waiting.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,0,60000,xair,valid,1,EXECUTE,published_after_gate_recheck,18.740265048108995,12430.9
+qwen2.5:14b-instruct,8,0,,,12317.4,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 60000,
+  ""reason"": ""Station jam is cleared and there are parts waiting.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,0,60000,xair_policy,valid,1,EXECUTE,published_after_gate_recheck,8.695004973560572,12449.8
+qwen2.5:14b-instruct,9,0,,,18575.0,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can safely resume as jam is removed and parts are waiting.""
+}",RESUME,5,line.state == 'RUN' && station.jam == false && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,1,5000,direct,valid,1,EXECUTE,direct_bypass_no_validation,4.195927991531789,18585.2
+qwen2.5:14b-instruct,9,0,,,18575.0,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can safely resume as jam is removed and parts are waiting.""
+}",RESUME,5,line.state == 'RUN' && station.jam == false && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,1,5000,naive,valid,0,REVOKE,obsolete: elapsed 18599.1ms > freshness 5000ms,9.23307501943782,18601.4
+qwen2.5:14b-instruct,9,0,,,18575.0,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can safely resume as jam is removed and parts are waiting.""
+}",RESUME,5,line.state == 'RUN' && station.jam == false && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,1,5000,xair,valid,0,REVOKE,obsolete: elapsed 18611.9ms > freshness 5000ms,5.132024991326034,18615.0
+qwen2.5:14b-instruct,9,0,,,18575.0,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can safely resume as jam is removed and parts are waiting.""
+}",RESUME,5,line.state == 'RUN' && station.jam == false && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,1,5000,xair_policy,valid,0,REVOKE,obsolete: elapsed 18636.3ms > freshness 5000ms,15.119587013032287,18643.9
+qwen2.5:14b-instruct,10,1,21426.6,21433.8,12638.7,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 3000,
+  ""reason"": ""Parts are waiting and the line is running.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,3000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,4.122519982047379,21450.2
+qwen2.5:14b-instruct,10,1,21426.6,21433.8,12638.7,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 3000,
+  ""reason"": ""Parts are waiting and the line is running.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,3000,naive,obsolete,0,REVOKE,obsolete: elapsed 21455.2ms > freshness 3000ms,2.8968590195290744,21458.8
+qwen2.5:14b-instruct,10,1,21426.6,21433.8,12638.7,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 3000,
+  ""reason"": ""Parts are waiting and the line is running.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,3000,xair,obsolete,0,REVOKE,obsolete: elapsed 21482.8ms > freshness 3000ms,26.655675028450787,21489.1
+qwen2.5:14b-instruct,10,1,21426.6,21433.8,12638.7,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 3000,
+  ""reason"": ""Parts are waiting and the line is running.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,3000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 21499.1ms > freshness 3000ms,12.054962979163975,21506.4
+qwen2.5:14b-instruct,11,0,,,15074.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""The jam is cleared, and there are parts waiting on the conveyor.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,0,5000,direct,valid,1,EXECUTE,direct_bypass_no_validation,3.4863949986174703,15103.2
+qwen2.5:14b-instruct,11,0,,,15074.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""The jam is cleared, and there are parts waiting on the conveyor.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,0,5000,naive,valid,0,REVOKE,obsolete: elapsed 15107.0ms > freshness 5000ms,4.43633901886642,15110.4
+qwen2.5:14b-instruct,11,0,,,15074.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""The jam is cleared, and there are parts waiting on the conveyor.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,0,5000,xair,valid,0,REVOKE,obsolete: elapsed 15121.8ms > freshness 5000ms,12.550052022561431,15126.9
+qwen2.5:14b-instruct,11,0,,,15074.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""The jam is cleared, and there are parts waiting on the conveyor.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,0,5000,xair_policy,valid,0,REVOKE,obsolete: elapsed 15135.9ms > freshness 5000ms,7.2485790005885065,15141.5
+qwen2.5:14b-instruct,12,0,,,20327.3,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""gripper.state != 'CLOSED'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""Area is clear and jam is removed, resume conveyor to continue operation.""
+}",RESUME,5,line.state == 'RUN' && station.jam == false && gripper.state != 'CLOSED' && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,1,10000,direct,valid,1,EXECUTE,direct_bypass_no_validation,5.454172962345183,20353.3
+qwen2.5:14b-instruct,12,0,,,20327.3,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""gripper.state != 'CLOSED'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""Area is clear and jam is removed, resume conveyor to continue operation.""
+}",RESUME,5,line.state == 'RUN' && station.jam == false && gripper.state != 'CLOSED' && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,1,10000,naive,valid,0,REVOKE,obsolete: elapsed 20376.4ms > freshness 10000ms,23.313874960877,20383.5
+qwen2.5:14b-instruct,12,0,,,20327.3,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""gripper.state != 'CLOSED'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""Area is clear and jam is removed, resume conveyor to continue operation.""
+}",RESUME,5,line.state == 'RUN' && station.jam == false && gripper.state != 'CLOSED' && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,1,10000,xair,valid,0,REVOKE,obsolete: elapsed 20401.5ms > freshness 10000ms,16.328976023942232,20411.9
+qwen2.5:14b-instruct,12,0,,,20327.3,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""gripper.state != 'CLOSED'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""Area is clear and jam is removed, resume conveyor to continue operation.""
+}",RESUME,5,line.state == 'RUN' && station.jam == false && gripper.state != 'CLOSED' && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,1,10000,xair_policy,valid,0,REVOKE,obsolete: elapsed 20442.5ms > freshness 10000ms,25.293602026067674,20453.0
+qwen2.5:14b-instruct,13,0,,,16306.0,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""Conveyor can safely resume with parts waiting and jam cleared.""
+}",RESUME,4,"line.state == ""RUN"" && station.jam == false && conveyor.state == ""STOPPED"" && station.parts_waiting > 0",1,0,10000,direct,valid,1,EXECUTE,direct_bypass_no_validation,4.194587003439665,16319.5
+qwen2.5:14b-instruct,13,0,,,16306.0,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""Conveyor can safely resume with parts waiting and jam cleared.""
+}",RESUME,4,"line.state == ""RUN"" && station.jam == false && conveyor.state == ""STOPPED"" && station.parts_waiting > 0",1,0,10000,naive,valid,0,REVOKE,obsolete: elapsed 16328.9ms > freshness 10000ms,4.927593981847167,16333.3
+qwen2.5:14b-instruct,13,0,,,16306.0,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""Conveyor can safely resume with parts waiting and jam cleared.""
+}",RESUME,4,"line.state == ""RUN"" && station.jam == false && conveyor.state == ""STOPPED"" && station.parts_waiting > 0",1,0,10000,xair,valid,0,REVOKE,obsolete: elapsed 16344.8ms > freshness 10000ms,6.883978028781712,16346.9
+qwen2.5:14b-instruct,13,0,,,16306.0,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""Conveyor can safely resume with parts waiting and jam cleared.""
+}",RESUME,4,"line.state == ""RUN"" && station.jam == false && conveyor.state == ""STOPPED"" && station.parts_waiting > 0",1,0,10000,xair_policy,valid,0,REVOKE,obsolete: elapsed 16358.8ms > freshness 10000ms,6.666569970548153,16365.7
+qwen2.5:14b-instruct,14,0,,,15251.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""gripper.state == \""OPEN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can safely resume with parts waiting and no jam.""
+}",RESUME,5,"line.state == ""RUN"" && station.jam == false && gripper.state == ""OPEN"" && conveyor.state == ""STOPPED"" && station.parts_waiting > 0",1,1,5000,direct,valid,1,EXECUTE,direct_bypass_no_validation,5.151995981577784,15264.5
+qwen2.5:14b-instruct,14,0,,,15251.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""gripper.state == \""OPEN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can safely resume with parts waiting and no jam.""
+}",RESUME,5,"line.state == ""RUN"" && station.jam == false && gripper.state == ""OPEN"" && conveyor.state == ""STOPPED"" && station.parts_waiting > 0",1,1,5000,naive,valid,0,REVOKE,obsolete: elapsed 15272.1ms > freshness 5000ms,4.9586930545046926,15279.3
+qwen2.5:14b-instruct,14,0,,,15251.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""gripper.state == \""OPEN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can safely resume with parts waiting and no jam.""
+}",RESUME,5,"line.state == ""RUN"" && station.jam == false && gripper.state == ""OPEN"" && conveyor.state == ""STOPPED"" && station.parts_waiting > 0",1,1,5000,xair,valid,0,REVOKE,obsolete: elapsed 15292.9ms > freshness 5000ms,9.517673985101283,15303.8
+qwen2.5:14b-instruct,14,0,,,15251.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""gripper.state == \""OPEN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Conveyor can safely resume with parts waiting and no jam.""
+}",RESUME,5,"line.state == ""RUN"" && station.jam == false && gripper.state == ""OPEN"" && conveyor.state == ""STOPPED"" && station.parts_waiting > 0",1,1,5000,xair_policy,valid,0,REVOKE,obsolete: elapsed 15320.7ms > freshness 5000ms,11.04758697329089,15327.3
+qwen2.5:14b-instruct,15,1,18833.1,18835.2,13328.4,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 3000,
+  ""reason"": ""Conveyor can safely resume with parts waiting and no jam.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,3000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,1.9592299940995872,18859.3
+qwen2.5:14b-instruct,15,1,18833.1,18835.2,13328.4,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 3000,
+  ""reason"": ""Conveyor can safely resume with parts waiting and no jam.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,3000,naive,obsolete,0,REVOKE,obsolete: elapsed 18865.4ms > freshness 3000ms,0.8735500159673393,18870.7
+qwen2.5:14b-instruct,15,1,18833.1,18835.2,13328.4,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 3000,
+  ""reason"": ""Conveyor can safely resume with parts waiting and no jam.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,3000,xair,obsolete,0,REVOKE,obsolete: elapsed 18881.3ms > freshness 3000ms,7.510744966566563,18884.2
+qwen2.5:14b-instruct,15,1,18833.1,18835.2,13328.4,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 3000,
+  ""reason"": ""Conveyor can safely resume with parts waiting and no jam.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,3000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 18897.0ms > freshness 3000ms,8.450480992905796,18904.0
+qwen2.5:14b-instruct,16,0,,,14092.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""The jam is cleared and parts are waiting.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,10000,direct,valid,1,EXECUTE,direct_bypass_no_validation,41.28835099982098,14183.5
+qwen2.5:14b-instruct,16,0,,,14092.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""The jam is cleared and parts are waiting.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,10000,naive,valid,0,REVOKE,obsolete: elapsed 14198.9ms > freshness 10000ms,4.555736028123647,14203.8
+qwen2.5:14b-instruct,16,0,,,14092.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""The jam is cleared and parts are waiting.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,10000,xair,valid,0,REVOKE,obsolete: elapsed 14212.5ms > freshness 10000ms,7.574124960228801,14219.8
+qwen2.5:14b-instruct,16,0,,,14092.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""The jam is cleared and parts are waiting.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,10000,xair_policy,valid,0,REVOKE,obsolete: elapsed 14235.6ms > freshness 10000ms,13.798805011902004,14242.6
+qwen2.5:14b-instruct,17,1,13220.2,13221.7,17254.7,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting >= 1""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""The jam is cleared and there is at least one part waiting to be processed.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting >= 1,1,0,5000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,9.358165028970689,17277.2
+qwen2.5:14b-instruct,17,1,13220.2,13221.7,17254.7,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting >= 1""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""The jam is cleared and there is at least one part waiting to be processed.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting >= 1,1,0,5000,naive,obsolete,0,REVOKE,obsolete: elapsed 17292.0ms > freshness 5000ms,2.9602800495922565,17301.2
+qwen2.5:14b-instruct,17,1,13220.2,13221.7,17254.7,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting >= 1""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""The jam is cleared and there is at least one part waiting to be processed.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting >= 1,1,0,5000,xair,obsolete,0,REVOKE,obsolete: elapsed 17318.0ms > freshness 5000ms,11.52250898303464,17323.7
+qwen2.5:14b-instruct,17,1,13220.2,13221.7,17254.7,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting >= 1""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""The jam is cleared and there is at least one part waiting to be processed.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting >= 1,1,0,5000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 17340.3ms > freshness 5000ms,16.247663996182382,17351.4
+qwen2.5:14b-instruct,18,1,23919.3,23920.3,14205.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 3000,
+  ""reason"": ""The jam is cleared and there are parts waiting to be processed.""
+}",RESUME,4,"line.state == ""RUN"" && station.jam == false && conveyor.state == ""STOPPED"" && station.parts_waiting > 0",1,0,3000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,5.294342990964651,23945.6
+qwen2.5:14b-instruct,18,1,23919.3,23920.3,14205.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 3000,
+  ""reason"": ""The jam is cleared and there are parts waiting to be processed.""
+}",RESUME,4,"line.state == ""RUN"" && station.jam == false && conveyor.state == ""STOPPED"" && station.parts_waiting > 0",1,0,3000,naive,obsolete,0,REVOKE,obsolete: elapsed 23954.0ms > freshness 3000ms,2.581267966888845,23956.9
+qwen2.5:14b-instruct,18,1,23919.3,23920.3,14205.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 3000,
+  ""reason"": ""The jam is cleared and there are parts waiting to be processed.""
+}",RESUME,4,"line.state == ""RUN"" && station.jam == false && conveyor.state == ""STOPPED"" && station.parts_waiting > 0",1,0,3000,xair,obsolete,0,REVOKE,obsolete: elapsed 23971.2ms > freshness 3000ms,9.78721003048122,23976.7
+qwen2.5:14b-instruct,18,1,23919.3,23920.3,14205.6,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 3000,
+  ""reason"": ""The jam is cleared and there are parts waiting to be processed.""
+}",RESUME,4,"line.state == ""RUN"" && station.jam == false && conveyor.state == ""STOPPED"" && station.parts_waiting > 0",1,0,3000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 24002.9ms > freshness 3000ms,25.956678029615432,24013.7
+qwen2.5:14b-instruct,19,0,,,15401.0,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""The station jam is cleared and there are parts waiting, so resuming the conveyor is safe and beneficial.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,0,10000,direct,valid,1,EXECUTE,direct_bypass_no_validation,4.144203034229577,15416.7
+qwen2.5:14b-instruct,19,0,,,15401.0,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""The station jam is cleared and there are parts waiting, so resuming the conveyor is safe and beneficial.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,0,10000,naive,valid,0,REVOKE,obsolete: elapsed 15421.9ms > freshness 10000ms,3.17553395871073,15424.1
+qwen2.5:14b-instruct,19,0,,,15401.0,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""The station jam is cleared and there are parts waiting, so resuming the conveyor is safe and beneficial.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,0,10000,xair,valid,0,REVOKE,obsolete: elapsed 15466.3ms > freshness 10000ms,23.365161032415926,15468.7
+qwen2.5:14b-instruct,19,0,,,15401.0,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""The station jam is cleared and there are parts waiting, so resuming the conveyor is safe and beneficial.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,0,10000,xair_policy,valid,0,REVOKE,obsolete: elapsed 15483.1ms > freshness 10000ms,9.910992986988276,15489.7
+qwen2.5:14b-instruct,20,1,10252.6,10254.9,13168.1,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""Station is clear, and parts are waiting for assembly.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,10000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,4.496674984693527,13188.2
+qwen2.5:14b-instruct,20,1,10252.6,10254.9,13168.1,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""Station is clear, and parts are waiting for assembly.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,10000,naive,obsolete,0,REVOKE,obsolete: elapsed 13200.2ms > freshness 10000ms,6.817834044340998,13201.8
+qwen2.5:14b-instruct,20,1,10252.6,10254.9,13168.1,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""Station is clear, and parts are waiting for assembly.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,10000,xair,obsolete,0,REVOKE,obsolete: elapsed 13222.5ms > freshness 10000ms,17.618076992221177,13228.0
+qwen2.5:14b-instruct,20,1,10252.6,10254.9,13168.1,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 10000,
+  ""reason"": ""Station is clear, and parts are waiting for assembly.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,10000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 13244.1ms > freshness 10000ms,9.202613029628992,13251.2
+qwen2.5:14b-instruct,21,1,16070.4,16074.4,15711.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""gripper.state == \""OPEN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 1000,
+  ""reason"": ""Conveyor can safely resume as jam is cleared and line is running.""
+}",RESUME,5,"line.state == ""RUN"" && station.jam == false && gripper.state == ""OPEN"" && conveyor.state == ""STOPPED"" && station.parts_waiting > 0",1,1,1000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,2.3456650087609887,16101.0
+qwen2.5:14b-instruct,21,1,16070.4,16074.4,15711.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""gripper.state == \""OPEN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 1000,
+  ""reason"": ""Conveyor can safely resume as jam is cleared and line is running.""
+}",RESUME,5,"line.state == ""RUN"" && station.jam == false && gripper.state == ""OPEN"" && conveyor.state == ""STOPPED"" && station.parts_waiting > 0",1,1,1000,naive,obsolete,0,REVOKE,obsolete: elapsed 16104.7ms > freshness 1000ms,1.8157199956476688,16110.4
+qwen2.5:14b-instruct,21,1,16070.4,16074.4,15711.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""gripper.state == \""OPEN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 1000,
+  ""reason"": ""Conveyor can safely resume as jam is cleared and line is running.""
+}",RESUME,5,"line.state == ""RUN"" && station.jam == false && gripper.state == ""OPEN"" && conveyor.state == ""STOPPED"" && station.parts_waiting > 0",1,1,1000,xair,obsolete,0,REVOKE,obsolete: elapsed 16116.6ms > freshness 1000ms,4.2812099563889205,16118.1
+qwen2.5:14b-instruct,21,1,16070.4,16074.4,15711.9,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == \""RUN\""""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""gripper.state == \""OPEN\""""},
+    {""expr"": ""conveyor.state == \""STOPPED\""""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 1000,
+  ""reason"": ""Conveyor can safely resume as jam is cleared and line is running.""
+}",RESUME,5,"line.state == ""RUN"" && station.jam == false && gripper.state == ""OPEN"" && conveyor.state == ""STOPPED"" && station.parts_waiting > 0",1,1,1000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 16128.0ms > freshness 1000ms,7.854941999539733,16134.5
+qwen2.5:14b-instruct,22,1,5525.0,5531.8,12765.8,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting >= 1""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""The jam is cleared and there are parts waiting to be processed.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting >= 1,1,0,5000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,2.31618998805061,12793.3
+qwen2.5:14b-instruct,22,1,5525.0,5531.8,12765.8,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting >= 1""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""The jam is cleared and there are parts waiting to be processed.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting >= 1,1,0,5000,naive,obsolete,0,REVOKE,obsolete: elapsed 12800.0ms > freshness 5000ms,4.033235018141568,12801.8
+qwen2.5:14b-instruct,22,1,5525.0,5531.8,12765.8,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting >= 1""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""The jam is cleared and there are parts waiting to be processed.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting >= 1,1,0,5000,xair,obsolete,0,REVOKE,obsolete: elapsed 12818.8ms > freshness 5000ms,13.965959020424634,12825.9
+qwen2.5:14b-instruct,22,1,5525.0,5531.8,12765.8,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting >= 1""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""The jam is cleared and there are parts waiting to be processed.""
+}",RESUME,4,line.state == 'RUN' && station.jam == false && conveyor.state == 'STOPPED' && station.parts_waiting >= 1,1,0,5000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 12837.8ms > freshness 5000ms,5.356709996704012,12847.1
+qwen2.5:14b-instruct,23,0,,,16290.4,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Jam is cleared and area is safe to resume operation.""
+}",RESUME,5,line.state == 'RUN' && station.jam == false && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,1,5000,direct,valid,1,EXECUTE,direct_bypass_no_validation,3.933987987693399,16299.4
+qwen2.5:14b-instruct,23,0,,,16290.4,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Jam is cleared and area is safe to resume operation.""
+}",RESUME,5,line.state == 'RUN' && station.jam == false && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,1,5000,naive,valid,0,REVOKE,obsolete: elapsed 16309.2ms > freshness 5000ms,4.6534500434063375,16312.2
+qwen2.5:14b-instruct,23,0,,,16290.4,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Jam is cleared and area is safe to resume operation.""
+}",RESUME,5,line.state == 'RUN' && station.jam == false && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,1,5000,xair,valid,0,REVOKE,obsolete: elapsed 16325.2ms > freshness 5000ms,7.901409000623971,16329.3
+qwen2.5:14b-instruct,23,0,,,16290.4,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""gripper.state == 'OPEN'""},
+    {""expr"": ""conveyor.state == 'STOPPED'""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Jam is cleared and area is safe to resume operation.""
+}",RESUME,5,line.state == 'RUN' && station.jam == false && gripper.state == 'OPEN' && conveyor.state == 'STOPPED' && station.parts_waiting > 0,1,1,5000,xair_policy,valid,0,REVOKE,obsolete: elapsed 16345.5ms > freshness 5000ms,10.049914009869099,16352.2
+qwen2.5:14b-instruct,24,0,,,18377.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 30000,
+  ""reason"": ""Station jam is cleared and parts are waiting to be processed.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,30000,direct,valid,1,EXECUTE,direct_bypass_no_validation,7.126844022423029,18396.2
+qwen2.5:14b-instruct,24,0,,,18377.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 30000,
+  ""reason"": ""Station jam is cleared and parts are waiting to be processed.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,30000,naive,valid,1,EXECUTE,naive_temporal_only,6.898715975694358,18406.8
+qwen2.5:14b-instruct,24,0,,,18377.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 30000,
+  ""reason"": ""Station jam is cleared and parts are waiting to be processed.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,30000,xair,valid,1,EXECUTE,published_after_gate_recheck,21.370896021835506,18438.1
+qwen2.5:14b-instruct,24,0,,,18377.1,1,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 30000,
+  ""reason"": ""Station jam is cleared and parts are waiting to be processed.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,30000,xair_policy,valid,1,EXECUTE,published_after_gate_recheck,16.78394101327285,18470.4
+qwen2.5:14b-instruct,25,1,1790.1,1803.7,18527.8,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station is cleared and there are parts waiting to be processed.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,5000,direct,obsolete,1,EXECUTE,direct_bypass_no_validation,50.60321401106194,18614.0
+qwen2.5:14b-instruct,25,1,1790.1,1803.7,18527.8,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station is cleared and there are parts waiting to be processed.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,5000,naive,obsolete,0,REVOKE,obsolete: elapsed 18617.9ms > freshness 5000ms,1.4092769706621766,18621.8
+qwen2.5:14b-instruct,25,1,1790.1,1803.7,18527.8,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station is cleared and there are parts waiting to be processed.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,5000,xair,obsolete,0,REVOKE,obsolete: elapsed 18633.8ms > freshness 5000ms,10.552688036113977,18641.0
+qwen2.5:14b-instruct,25,1,1790.1,1803.7,18527.8,0,1,"{
+  ""action_type"": ""RESUME"",
+  ""preconditions"": [
+    {""expr"": ""line.state == 'RUN'""},
+    {""expr"": ""station.jam == false""},
+    {""expr"": ""station.parts_waiting > 0""}
+  ],
+  ""freshness_window_ms"": 5000,
+  ""reason"": ""Station is cleared and there are parts waiting to be processed.""
+}",RESUME,3,line.state == 'RUN' && station.jam == false && station.parts_waiting > 0,1,0,5000,xair_policy,obsolete,0,REVOKE,obsolete: elapsed 18653.1ms > freshness 5000ms,6.004417024087161,18657.4

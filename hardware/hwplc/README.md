@@ -14,6 +14,7 @@ program. The conveyor and the line state drive LEDs and Pmod JA pins; BTN0/BTN1 
 - `hwplc_modbus.py`: Modbus TCP gateway (function codes 3, 6, 16) that forwards each request to the FPGA over the
   USB serial link (1 Mbaud), so `scripts/plc_modbus.py` and `experiments/run_e21_cell.py --backend openplc` run
   unchanged.
-- Campaigns: `scripts/run_hwplc.sh` (VisionFive 2 with the FPGA attached), results in `experiments/results/hwplc/` (`aba_gap*`, `aba_scan1ms_gap*`: sweep of the pause-resume gap).
-  Earlier runs, kept for reference: `hwplc_v1_poll_version` (history judged on a version read after completion,
+- Campaigns: `scripts/run_hwplc.sh` (VisionFive 2 with the FPGA attached), results in `experiments/results/hwplc/` (`aba_gap*`, `aba_scan1ms_gap*`: sweep of the pause-resume gap);
+  the per-trial data of the paper are published in `data/execution-gap/hwplc/`.
+  Earlier runs, kept for reference (`data/execution-gap/hwplc_archive/`): `hwplc_v1_poll_version` (history judged on a version read after completion,
   wrong on the 1 ms scan) and `hwplc_v2_effect_version` (history judged on the latched effect version).
