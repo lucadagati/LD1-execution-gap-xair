@@ -23,8 +23,8 @@ license: Apache-2.0
 doi: "10.5281/zenodo.25725948"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25725949"
-    description: "Archived release v1.8.0 (version used in the article)"
+    value: "10.5281/zenodo.25726611"
+    description: "Archived release v1.8.1 (version used in the article)"
 repository-code: "https://github.com/ProSoDiAC/LD1-execution-gap-xair"
 version: "1.8.1"
 date-released: 2026-12-28
