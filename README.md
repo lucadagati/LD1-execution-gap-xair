@@ -23,7 +23,7 @@ it was authorized or committed. The AIS contract, the lifecycle, the HTTP API, t
 trust model, and the limits of enforcement are documented in
 [docs/AIS.md](docs/AIS.md).
 
-## For reviewers
+## Checking the results
 
 **Check the published numbers in about 10 minutes, without root, special hardware or a network.**
 Python 3.12 or later is needed. Docker is not, because the tests use the in-memory store.
