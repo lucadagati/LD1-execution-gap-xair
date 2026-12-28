@@ -4,6 +4,9 @@ Reference implementation, experiment suites, and frozen data for the paper
 *Execution-Time Validation of Context-Carrying Action Intents in Industrial
 Cyber-Physical Systems* (D'Agati, Tricomi, Mirto, Merlino), preprint arXiv:2610.27971
 (doi 10.48550/arXiv.2610.27971).
+The release used in the article (v1.8.0) is archived on Zenodo:
+[doi 10.5281/zenodo.25725949](https://doi.org/10.5281/zenodo.25725949)
+(all versions: [10.5281/zenodo.25725948](https://doi.org/10.5281/zenodo.25725948)).
 
 XAIR validates **AIS action intents** (JSON Schema in `schemas/`) against a
 versioned plant-context snapshot at validation time `t_v`. Before the
