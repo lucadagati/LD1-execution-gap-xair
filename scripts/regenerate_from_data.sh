@@ -13,6 +13,7 @@ mkdir -p "$OUT/generated" "$OUT/figures"
 "$PY" "$REPO_ROOT/experiments/aggregate_experiment_results.py" --results "$DATA" --out "$OUT/paper_metrics_summary.json" >/dev/null
 "$PY" "$REPO_ROOT/experiments/make_paper_tables.py" --summary "$OUT/paper_metrics_summary.json" --out "$OUT/generated" >/dev/null
 "$PY" "$REPO_ROOT/experiments/analyze_review.py" --results "$DATA/review" --out "$OUT/generated" >/dev/null
+"$PY" "$REPO_ROOT/experiments/make_rev2_tables.py" --published --out "$OUT/generated" >/dev/null
 "$PY" "$REPO_ROOT/experiments/plot_key_results.py" --summary "$OUT/paper_metrics_summary.json" --out "$OUT/figures/key_results.pdf" >/dev/null
 "$PY" "$REPO_ROOT/experiments/plot_graphical_abstract.py" --summary "$OUT/paper_metrics_summary.json" --out "$OUT/figures/graphical_abstract.png" >/dev/null
 echo "Regenerated from $DATA -> $OUT"

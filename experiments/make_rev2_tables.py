@@ -17,10 +17,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+PUBLISHED_ONLY = False
+
+
 def results(rel: str) -> Path:
-    """Local campaign output if present, else the published per-trial data in data/execution-gap."""
+    """Local campaign output if present (unless --published), else the published per-trial data in data/execution-gap."""
     local = ROOT / "experiments/results" / rel
-    return local if local.exists() else ROOT / "data/execution-gap" / rel
+    return local if local.exists() and not PUBLISHED_ONLY else ROOT / "data/execution-gap" / rel
 WORDS = {"0": "Zero", "1": "One", "2": "Two", "3": "Three", "4": "Four", "5": "Five", "6": "Six", "7": "Seven",
          "8": "Eight", "9": "Nine"}
 
@@ -277,7 +280,11 @@ def _f(x) -> float:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "journal/generated"))
-    out = Path(ap.parse_args().out)
+    ap.add_argument("--published", action="store_true", help="read only data/execution-gap, never experiments/results")
+    args = ap.parse_args()
+    global PUBLISHED_ONLY
+    PUBLISHED_ONLY = args.published
+    out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     macros: dict = {}
     tla(out, macros)
@@ -285,8 +292,9 @@ def main() -> None:
     hw_sweep(out, macros)
     llm(out, macros)
     (out / "numbers_rev2.tex").write_text("".join(f"\\newcommand{{\\Rtwo{k}}}{{{v}}}\n" for k, v in sorted(macros.items())))
-    for k, v in sorted(macros.items()):
-        print(k, v)
+    if not args.published:
+        for k, v in sorted(macros.items()):
+            print(k, v)
 
 
 if __name__ == "__main__":

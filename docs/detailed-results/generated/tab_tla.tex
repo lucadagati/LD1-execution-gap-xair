@@ -1,0 +1,16 @@
+unconditional & predicate & C1--C5 hold & violated (5) & violated (5) & -- & 106 / 74 \\ \genrule
+unconditional & version & C1--C5 hold & violated (5) & violated (5) & -- & 121 / 77 \\ \genrule
+interlock & predicate & C1--C5 hold & holds & violated (6) & -- & 435 / 117 \\ \genrule
+interlock & version & C1--C5 hold & holds & violated (8) & -- & 328 / 146 \\ \genrule
+version-conditional & predicate & C1--C5 hold & holds & holds & -- & 342 / 342 \\ \genrule
+version-conditional & version & C1--C5 hold & holds & holds & -- & 258 / 258 \\ \genrule
+version-conditional & version & C1/C2 violated: write without version & violated (5) & violated (5) & -- & 1083 / 449 \\ \genrule
+version-conditional & version & C4 violated: versions modulo 3 & violated (7) & violated (7) & -- & 219 / 165 \\ \genrule
+version-conditional & version & C5 violated: check and act in two steps & violated (6) & violated (6) & -- & 191 / 147 \\ \genrule
+interlock & version & C5 violated: check and act in two steps & violated (6) & violated (6) & -- & 70 / 121 \\ \genrule
+version-conditional & version & C3 violated: version reaches the replica before its state & violated (6) & holds & -- & 630 / 771 \\ \genrule
+unconditional & version & replica skips updates (polling bridge), C1--C5 hold & violated (5) & violated (5) & -- & 121 / 107 \\ \genrule
+interlock & version & replica skips updates (polling bridge), C1--C5 hold & holds & violated (6) & -- & 669 / 156 \\ \genrule
+version-conditional & version & replica skips updates (polling bridge), C1--C5 hold & holds & holds & -- & 501 / 501 \\ \genrule
+interlock & version & second owner (gripper), C1--C5 hold & holds & -- & violated (5) & 2616 / 306 \\ \genrule
+version-conditional & version & second owner (gripper), C1--C5 hold & holds & -- & violated (5) & 1846 / 229 \\

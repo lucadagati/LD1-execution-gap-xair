@@ -21,8 +21,8 @@ authors:
     affiliation: "University of Messina; CINI"
 license: Apache-2.0
 repository-code: "https://github.com/ProSoDiAC/LD1-execution-gap-xair"
-version: "1.7.0"
-date-released: 2026-11-25
+version: "1.8.0"
+date-released: 2026-12-28
 preferred-citation:
   type: article
   title: "Execution-Time Validation of Context-Carrying Action Intents in Industrial Cyber-Physical Systems"

@@ -9,6 +9,8 @@ DOC="$REPO_ROOT/docs/detailed-results"
 SUMMARY="$REPO_ROOT/data/execution-gap/paper_metrics_summary.json"
 mkdir -p "$DOC/generated" "$DOC/figures"
 "$PY" "$REPO_ROOT/experiments/make_paper_tables.py" --summary "$SUMMARY" --out "$DOC/generated" >/dev/null
+"$PY" "$REPO_ROOT/experiments/make_rev2_tables.py" --published --out "$DOC/generated" >/dev/null
+"$PY" "$REPO_ROOT/experiments/analyze_review.py" --results "$REPO_ROOT/data/execution-gap/review" --out "$DOC/generated" >/dev/null
 "$PY" "$REPO_ROOT/experiments/e4_outcomes.py" >/dev/null
 "$PY" "$REPO_ROOT/experiments/fence_repeat_summary.py" >/dev/null
 "$PY" "$REPO_ROOT/experiments/plot_results.py" --results "$REPO_ROOT/data/execution-gap" --out "$DOC/figures" >/dev/null

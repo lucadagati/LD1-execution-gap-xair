@@ -14,6 +14,7 @@
 \providecommand{\genrule}{}
 \makeatother
 \IfFileExists{generated/numbers.tex}{\input{generated/numbers.tex}}{}
+\IfFileExists{generated/numbers_rev2.tex}{\input{generated/numbers_rev2.tex}}{}
 
 \title{Execution-Time Validation of Context-Carrying Action Intents:\\ Detailed Results}
 \date{}
@@ -540,5 +541,59 @@ Every conformance result was reproduced: no intent invalidated before the store 
 \bottomrule
 \end{tabular}
 \end{center}
+
+\section*{21. Model checking, hardware controller and language-model producers}
+These results were added in the second revision. Tables and numbers are written by \texttt{experiments/make\_rev2\_tables.py} from \texttt{formal/results.csv} (TLC), \texttt{data/execution-gap/hwplc/} (E4-HW, E4-HW-ABA) and \texttt{data/execution-gap/e1\_llm/} (E1-llm); \texttt{python scripts/reproduce.py E4-HW} lists the files of one experiment.
+
+\paragraph{Model checking (TLA$^{+}$).} \texttt{formal/ExecGap.tla} models the controller's line state and version, a replica fed by a FIFO queue of arbitrary delay, one intent with validation, gate and release, and a scan that executes the command as unconditional, interlock or version-conditional. Each switch removes one assumption of the article (C1--C5) or adds a second owner; \texttt{formal/run\_tlc.sh} runs every configuration. Stale: the command acted while the line was paused; history: it acted after a write later than the one the gate observed; both owners: it acted with the line paused or the gripper closed.
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}llYllll@{}}
+\toprule
+Command & Gate & Assumptions & Stale & History & Both owners & States \\
+\midrule
+\gen{tab_tla}
+\bottomrule
+\end{tabularx}\end{center}
+
+\paragraph{Hardware controller (E4-HW, E4-HW-ABA).} The cell controller of \texttt{hardware/hwplc/} (Verilog, Digilent USB104~A7) is attached to a VisionFive~2 that runs Redis, XAIR, the gateway and the Modbus bridge (\texttt{scripts/run\_hwplc.sh}). Effects on a paused line by release path, three campaigns per column; history violations are judged with the controller's own count of applied pauses.
+\begin{center}\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & Pause & \multicolumn{2}{c}{Pause--resume, 10\,ms scan} & \multicolumn{2}{c}{Pause--resume, 1\,ms scan} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Release path & Stale & Stale & History & Stale & History \\
+\midrule
+\gen{tab_hw}
+\bottomrule
+\end{tabular}\end{center}
+History violations by scan period and interval between pause and resume (each mechanism with optimistic and atomic release):
+\begin{center}\footnotesize
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+Scan (ms) & Gap (ms) & Campaigns & \multicolumn{2}{c}{Uncond.} & \multicolumn{2}{c}{Interlock} & \multicolumn{2}{c}{Version-cond.} \\
+\midrule
+\gen{tab_hw_sweep}
+\bottomrule
+\end{tabular}\end{center}
+
+\paragraph{Language-model producers (E1-llm).} Two local models (Ollama; \texttt{scripts/run\_e1\_llm.sh}, 60 trials each) read the cell context and write the \texttt{RESUME} intent themselves; in half of the trials an operator pause falls during inference. What the models decided and declared:
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Model & Inf.\ p50 & p95 & \texttt{RESUME} & Line & Gripper & Short & Closed & Excl. \\
+\midrule
+\gen{tab_llm_models}
+\bottomrule
+\end{tabular}\end{center}
+Obsolete intents released / obsolete (SER) and valid intents revoked / valid (FPR), per release path and window:
+\begin{center}\footnotesize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{\RtwoLlmModelA} & \multicolumn{2}{c}{\RtwoLlmModelB} \\
+Path & Window & SER & FPR & SER & FPR \\
+\midrule
+\gen{tab_llm}
+\bottomrule
+\end{tabular}\end{center}
 
 \end{document}
