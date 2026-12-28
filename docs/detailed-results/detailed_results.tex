@@ -25,6 +25,8 @@
 
 \noindent This document accompanies the paper and the released artifact. It gives the protocols, the per-condition tables, and the detailed results behind every statement of the paper's evaluation. All values are generated from the frozen per-trial data in \texttt{data/execution-gap/} by \texttt{scripts/build\_detailed\_results.sh}. Experiment identifiers are those of the artifact (\texttt{experiments/EVALUATION.md} maps them to the E1--E9 of the paper); E1c denotes the valid-intent controls of E1.
 
+\noindent\textbf{Experiment names.} Paper $\to$ artifact: E1 $\to$ E1; E1-classes $\to$ E14; E1-ros2 $\to$ E8; E1-policy $\to$ E17; E2 $\to$ E9, E15; E3 $\to$ E10 (E3-ABA $\to$ E10-ABA, E3-deadline $\to$ E10-deadline, E3-stop $\to$ E27); E4 $\to$ E21, E22 (E4-ABA $\to$ E21-ABA, E4-PLC $\to$ E24, E4-updates $\to$ E26); E5 $\to$ E16 (E5-trace $\to$ E16-trace, E5-scale $\to$ E28); E6 $\to$ E20; E7 $\to$ E25; E8 $\to$ E4, E11, E12, E23; E9 $\to$ E6, E18, E29 (E9-impair $\to$ E6, E9-crash $\to$ E18, E9-lifecycle $\to$ E29). For example, the section on E6 below is the paper's network-impairment experiment E9-impair, not its production log E6. The mapping with scripts and data is in \texttt{experiments.yaml}.
+
 \section*{1. Execution-gap failure modes}
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}lYYl@{}}

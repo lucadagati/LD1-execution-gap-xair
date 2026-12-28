@@ -49,9 +49,16 @@ Python 3.12 or later is needed. Docker is not, because the tests use the in-memo
 | Table A.2 | E4-HW-ABA by scan period and pause–resume gap | `hwplc/aba*/` | `experiments/make_rev2_tables.py` |
 | Table A.3 | E1-llm: language-model producers | `e1_llm/` | `experiments/make_rev2_tables.py` |
 | Tables S1–S5 | Supplementary Material: campaigns, E3-ABA, E3-deadline, E7, E6 | `distributed/`, `review/`, `embedded*/` | `make_paper_tables.py`, `analyze_review.py` |
+| Tables S6–S7 | Supplementary Material: E1 per testbed, E2 by coherence policy and delay | `e1_baselines.csv`, `e9_consistency_sweep.csv`, `distributed/`, `physical/`, `lan/` | `make_paper_tables.py` |
 | Numbers in the text | macros of `generated/numbers*.tex` | all of the above | the three scripts above, run by `regenerate_from_data.sh` |
 
 Tables 1–5 and 8 of the paper describe the design, the related work and the testbeds and contain no measured data.
+
+Data directories follow the testbeds of the paper: `distributed/` is the containerized testbed (D), `physical/` the
+wide-area node (P), `lan/` the LAN node (L), `embedded/` the boards (B), `openplc/` the OpenPLC runtime and `hwplc/` the
+FPGA controller; files at the top of `data/execution-gap/` come from the single host (S). File and script names use
+artifact identifiers, which differ from the paper's: for example, the paper's E2 is artifact E9
+(`e9_consistency_sweep.csv`), its E4 is E21 and its E6 is E20. `experiments.yaml` lists the full mapping.
 [`docs/detailed-results/detailed_results.pdf`](docs/detailed-results/detailed_results.pdf) gives the protocol and the
 per-condition tables of every experiment, including the model checking, the hardware controller and the language-model
 producers (Section 21).
@@ -122,7 +129,7 @@ checkout `b5d4135` (the data record it); `scripts/run_openplc.sh` pins cores 16�
 | Step | Command | Output |
 |------|---------|--------|
 | Single-host HTTP campaign (E0–E4, E9–E14, ~25 min) | `./scripts/run_paper_campaign.sh` | `experiments/results/` |
-| Check the published numbers: summary, generated LaTeX tables and macros, and figures rebuilt from the frozen CSVs (read-only on `data/`). The 39 generated LaTeX files are compared byte by byte with `journal/generated/` or, in the public tree, `docs/detailed-results/generated/`; the figures are written but not compared, since their PDF metadata carry the creation date | `./scripts/regenerate_from_data.sh [OUT_DIR]` | `OUT_DIR` (default: temp dir) |
+| Check the published numbers: summary, generated LaTeX tables and macros, and figures rebuilt from the frozen CSVs (read-only on `data/`). All generated LaTeX files are compared byte by byte with `journal/generated/` or, in the public tree, `docs/detailed-results/generated/`; the figures are written but not compared, since their PDF metadata carry the creation date | `./scripts/regenerate_from_data.sh [OUT_DIR]` | `OUT_DIR` (default: temp dir) |
 | Freeze a new single-host campaign (overwrites the files it copies into `data/execution-gap/`, deletes nothing) + summary + figures + generated tables + detailed-results document | `./scripts/sync_paper_outputs.sh` | `data/execution-gap/`, `docs/detailed-results/` |
 | E8-Gazebo in container (ROS 2 Jazzy + Gazebo Harmonic) | `./scripts/run_e8_docker.sh 30 <tag>` | `experiments/results/e8_gazebo_campaign<tag>.csv` |
 | E8-Gazebo on a native Jazzy host | `./scripts/run_e8_gazebo_full.sh 30 <tag>` | same |

@@ -72,7 +72,7 @@ def main() -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     for name in ("tab_e6", "tab_e8", "tab_e11_cost", "tab_e13", "tab_e14", "tab_e16",
                  "tab_e12_pinned", "tab_e12_dist", "tab_e16_trace", "tab_e10_modes", "tab_e16_dist", "tab_e12_both", "tab_e4_reps", "tab_e10_summary", "tab_dist_extra", "tab_e1_all", "tab_e10_aba", "tab_e21", "tab_e10_deadline", "tab_e16_pooled", "tab_e20_offline", "tab_e20", "tab_e23", "tab_e24", "tab_e25",
-                 "tab_e21_offsets", "tab_e20_sens", "tab_e20_rotation"):
+                 "tab_e21_offsets", "tab_e20_sens", "tab_e20_rotation", "tab_e2_cache"):
         (args.out / f"{name}.tex").write_text("")  # suites without data yield empty tables
     macros: list[str] = []
 
@@ -251,7 +251,7 @@ def main() -> int:
     frac = lambda kn_: f"{kn_[0]}/{kn_[1]}" if kn_[1] else "--"
     # E1 across testbeds
     if d.get("e1"):
-        names = {"direct": "Direct", "naive": "Freshness-only", "local": "Local (coherent)", "xair": "XAIR", "opa": "Policy engine (OPA)"}
+        names = {"direct": "Direct", "naive": "Freshness-only", "local": "Cache, refreshed before validation", "xair": "XAIR", "opa": "Policy engine (OPA)"}
         rows = []
         for m in ("direct", "naive", "local", "xair", "opa"):
             cells = []
@@ -260,6 +260,17 @@ def main() -> int:
                 cells.append(f"{kn(e['SER'])} / {e['e2e_latency_ms']['p50']:.1f}" if e else "--")
             rows.append(f"{names[m]} & " + " & ".join(cells) + " \\\\")
         (args.out / "tab_e1_all.tex").write_text("\n".join(rows) + "\n")
+    # E2: remote writer, local caches (stale releases per coherence policy and submission delay)
+    e2 = (dist.get("e9") or d.get("e9") or {}).get("by_policy_delay", {})
+    if e2:
+        delays = sorted({int(k.split("|")[1]) for k in e2})
+        names = {"local_stale": "Cache, intentionally stale", "local_push": "Cache, push invalidation",
+                 "local_authoritative": "Cache, authoritative read and version recheck", "xair": "XAIR"}
+        rows = []
+        for p in ("local_stale", "local_push", "local_authoritative", "xair"):
+            if any(f"{p}|{dl}" in e2 for dl in delays):
+                rows.append(f"{names[p]} & " + " & ".join(kn(e2[f"{p}|{dl}"]) if f"{p}|{dl}" in e2 else "--" for dl in delays) + " \\\\")
+        (args.out / "tab_e2_cache.tex").write_text("\n".join(rows) + "\n")
     # E10-ABA
     if dist.get("e10_aba"):
         labels = {"xair|readset": "XAIR, read-set version", "xair|truth": "XAIR, predicate-truth version",
@@ -281,12 +292,12 @@ def main() -> int:
         rows = []
         for g, lab in PATHS21:
             ref = sum(c.get("e21", {}).get(g, {}).get("refused_by_controller", 0) for c in camps)
-            pe, le = phys.get("e21", {}).get(g, {}), lan.get("e21", {}).get(g, {})
             cells = [frac(pooled('e21', g, 'stale_effects')),
-                     frac(pooled('e21_aba', g, 'stale_effects')), frac(pooled('e21_aba', g, 'history_violations')),
-                     kn(pe['stale_effects']) if pe else "--", kn(le['stale_effects']) if le else "--"]
-            le_aba = lan.get("e21_aba", {}).get(g, {})
-            cells.append(kn(le_aba["history_violations"]) if le_aba else "--")
+                     frac(pooled('e21_aba', g, 'stale_effects')), frac(pooled('e21_aba', g, 'history_violations'))]
+            for node in (phys, lan):  # networked nodes: pause, then pause-resume (stale effects and history violations)
+                pe, pa = node.get("e21", {}).get(g, {}), node.get("e21_aba", {}).get(g, {})
+                cells += [kn(pe["stale_effects"]) if pe else "--",
+                          kn(pa["stale_effects"]) if pa else "--", kn(pa["history_violations"]) if pa else "--"]
             rows.append(f"{lab} & " + " & ".join(cells) + " \\\\")
         (args.out / "tab_e21.tex").write_text("\n".join(rows) + "\n")
         # stale effects of unconditional commands by pause offset (the window a check on a copy leaves open)

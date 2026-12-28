@@ -156,7 +156,8 @@ def main() -> int:
         xs = sorted(acc)
         rates = [acc[x][0] / acc[x][1] for x in xs]
         ax.plot(xs, [100 * r for r in rates], color=colour, linewidth=0, linestyle='none', marker=mk,
-                markersize=4.5, markeredgecolor="white", markeredgewidth=0.6, label=lab)
+                markersize=6.5 if mk == "P" else 4.5,  # the filled plus needs more size to read as a marker
+                markeredgecolor=colour if mk == "P" else "white", markeredgewidth=0.6, label=lab)
     ax.set_xscale("symlog", linthresh=10, linscale=0.8)
     ax.set_xlim(0, 230)
     ax.set_xticks([0, 5, 10, 20, 50, 100, 200], ["0", "5", "10", "20", "50", "100", "200"])

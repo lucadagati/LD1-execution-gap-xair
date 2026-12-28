@@ -26,7 +26,7 @@ identifiers:
     value: "10.5281/zenodo.25725949"
     description: "Archived release v1.8.0 (version used in the article)"
 repository-code: "https://github.com/ProSoDiAC/LD1-execution-gap-xair"
-version: "1.8.0"
+version: "1.8.1"
 date-released: 2026-12-28
 preferred-citation:
   type: article
