@@ -7,6 +7,7 @@ Cyber-Physical Systems* (D'Agati, Tricomi, Mirto, Merlino), preprint arXiv:2610.
 The release used in the article (v1.8.1) is archived on Zenodo:
 [doi 10.5281/zenodo.25726611](https://doi.org/10.5281/zenodo.25726611)
 (all versions: [10.5281/zenodo.25725948](https://doi.org/10.5281/zenodo.25725948)).
+The archive is the tagged release; later commits on `main` change only this README and the citation metadata.
 
 XAIR validates **AIS action intents** (JSON Schema in `schemas/`) against a
 versioned plant-context snapshot at validation time `t_v`. Before the
@@ -49,7 +50,7 @@ Python 3.12 or later is needed. Docker is not, because the tests use the in-memo
 | Table A.2 | E4-HW-ABA by scan period and pause–resume gap | `hwplc/aba*/` | `experiments/make_rev2_tables.py` |
 | Table A.3 | E1-llm: language-model producers | `e1_llm/` | `experiments/make_rev2_tables.py` |
 | Tables S1–S5 | Supplementary Material: campaigns, E3-ABA, E3-deadline, E7, E6 | `distributed/`, `review/`, `embedded*/` | `make_paper_tables.py`, `analyze_review.py` |
-| Tables S6–S7 | Supplementary Material: E1 per testbed, E2 by coherence policy and delay | `e1_baselines.csv`, `e9_consistency_sweep.csv`, `distributed/`, `physical/`, `lan/` | `make_paper_tables.py` |
+| Tables S6–S8 | Supplementary Material: E1 per testbed, E2 by coherence policy and delay, E1-classes | `e1_baselines.csv`, `e9_consistency_sweep.csv`, `e14_variants.csv`, `distributed/`, `physical/`, `lan/` | `make_paper_tables.py` |
 | Numbers in the text | macros of `generated/numbers*.tex` | all of the above | the three scripts above, run by `regenerate_from_data.sh` |
 
 Tables 1–5 and 8 of the paper describe the design, the related work and the testbeds and contain no measured data.
